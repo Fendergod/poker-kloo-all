@@ -24,7 +24,7 @@ button{background:#bd8c25;color:#111;border:0;border-radius:7px;padding:10px 18p
 #shell.embedded #game{width:100vw;height:100dvh;max-width:none;aspect-ratio:auto}
 #shell.embedded #bar,#shell.embedded #hint{display:none}
 </style>
-</head><body><main id="shell"><div id="game"></div><div id="bar"><button id="fullscreen">ПОЛНЫЙ ЭКРАН</button><button id="restart">ПЕРЕЗАПУСК</button></div><div id="hint">← → движение · ↑ вверх · X / ПРОБЕЛ прыжок · Z бег/огонь · Enter Start</div><div id="loading-screen" aria-label="Загрузка Super Mario"><img src="./mario.png" alt=""></div></main>
+</head><body><main id="shell"><div id="game"></div><div id="bar"><button id="restart">ПЕРЕЗАПУСК</button></div><div id="hint">← → движение · ↑ вверх · X / ПРОБЕЛ прыжок · Z бег/огонь · Enter Start</div><div id="loading-screen" aria-label="Загрузка Super Mario"><img src="./mario.png" alt=""></div></main>
 <script>
 window.EJS_player='#game';
 window.EJS_core='fceumm';
@@ -154,6 +154,6 @@ document.addEventListener('keydown', (event) => {
   // must remain untouched (including rewind and controller input).
 })();
 
-document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('game');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
+
 document.getElementById('restart').addEventListener('click',()=>location.reload());
 </script></body></html>
