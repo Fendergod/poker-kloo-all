@@ -66,24 +66,7 @@ window.EJS_disableLocalStorage=false;
 const embeddedMode = new URLSearchParams(location.search).get('embedded') === '1';
 if (embeddedMode) document.getElementById('shell').classList.add('embedded');
 
-// R is reserved for EmulatorJS rewind and is handled only inside this Mario document.
-let rewindHeld = false;
-function setRewind(active) {
-  const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-  if (gm && typeof gm.simulateInput === 'function') gm.simulateInput(0, 28, active ? 1 : 0);
-}
-document.addEventListener('keydown', (event) => {
-  if (event.code !== 'KeyR' || event.repeat) return;
-  if (event.target.closest && event.target.closest('button, input, textarea, select')) return;
-  event.preventDefault(); event.stopImmediatePropagation();
-  rewindHeld = true; setRewind(true);
-}, true);
-document.addEventListener('keyup', (event) => {
-  if (event.code !== 'KeyR') return;
-  event.preventDefault(); event.stopImmediatePropagation();
-  rewindHeld = false; setRewind(false);
-}, true);
-window.addEventListener('blur', () => { if (rewindHeld) { rewindHeld = false; setRewind(false); } });
+// Let EmulatorJS receive the R key natively; do not synthesize rewind input.
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && window.parent !== window) {
     event.preventDefault(); event.stopImmediatePropagation();
