@@ -192,7 +192,7 @@ function dieSVG(v,frz,foreign){
         } catch (e) {}
         const nextPath = location.pathname.replace("/" + currentMode + "/", "/" + targetMode + "/");
         try { sessionStorage.setItem("pk_reopen_online_lobby", "1"); } catch (e) {}
-        location.replace(nextPath + location.search + location.hash);
+        if (window.parent !== window) { window.parent.postMessage({ type: "pk-online-mode-switch", targetMode, nextPath: nextPath + location.search + location.hash }, location.origin); } else { location.replace(nextPath + location.search + location.hash); }
       };
       if (mode2) mode2.onclick = ev => { ev.stopPropagation(); changeOnlineMode("2D"); };
       if (mode3) mode3.onclick = ev => { ev.stopPropagation(); changeOnlineMode("3D"); };
