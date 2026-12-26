@@ -1418,12 +1418,19 @@ exitLeaderView = function() {
 <style id="tab-v8-css">
 html, body, #splash, #root, #stage { width: 100vw !important; height: 100dvh !important; overflow: hidden !important; }
 #splash { z-index: 900 !important; }
-#sp-mute, #sp-gear { z-index: 950 !important; pointer-events: auto !important; }
+#sp-mute, #sp-gear, #sp-fs-btn { z-index: 950 !important; pointer-events: auto !important; }
 #modal-settings { z-index: 990 !important; }
 #modal-settings .modal-box { padding-top: 22px !important; padding-bottom: 22px !important; }
 #lbl-sum-yes, #lbl-sum-no { font-family: 'BookmanLocal', Georgia, serif !important; font-size: 14px !important; font-weight: 900 !important; line-height: 1.25 !important; }
 #lbl-sum-yes { text-align: right !important; }
 #lbl-sum-no { text-align: left !important; }
+#sp-fs-btn {
+  position: absolute; top: 2.2%; right: 2.5%;
+  width: clamp(42px, 6vh, 60px); height: clamp(42px, 6vh, 60px);
+  background: rgba(15,15,15,0.78); border: 2.5px solid rgba(245,215,127,0.88);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
 </style>
 <script id="tab-v9-js">
 (function() {
@@ -1503,7 +1510,6 @@ html, body, #splash, #root, #stage { width: 100vw !important; height: 100dvh !im
     cleanSettings();
     const ms = document.getElementById("modal-settings");
     if (ms) new MutationObserver(cleanSettings).observe(ms, { childList: true, subtree: true });
-    const sp = document.getElementById("splash");
     const sp = document.getElementById("splash");
     if (sp && !document.getElementById("sp-fs-btn")) {
       const btn = document.createElement("div");

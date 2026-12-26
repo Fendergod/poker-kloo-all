@@ -2006,6 +2006,7 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(wakeScreen, 60); });
   window.addEventListener("pageshow", () => setTimeout(wakeScreen, 60));
   window.addEventListener("orientationchange", () => { setTimeout(wakeScreen, 150); setTimeout(wakeScreen, 350); });
+
   if (!IS_IOS) {
     const sp = document.getElementById("splash");
     if (sp && !document.getElementById("sp-fs-btn")) {
@@ -2014,12 +2015,6 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
       btn.onclick = (e) => { e.stopPropagation(); const d = document.documentElement; if (!document.fullscreenElement && !document.webkitFullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen).call(d); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
       sp.appendChild(btn);
     }
-  }
-
-
-  if (!IS_IOS) {
-    const sp = document.getElementById("splash");
-
   }
 })();
 </script>
