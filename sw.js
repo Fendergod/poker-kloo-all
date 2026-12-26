@@ -1,5 +1,5 @@
 const PREFIX = 'poker-kloo-mario-assets-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const ASSETS = [
   './SuperMario/index.html',
   './SuperMario/supermario.nes',
@@ -7,6 +7,7 @@ const ASSETS = [
   './SuperMario/data/emulator.min.js',
   './SuperMario/data/emulator.min.css',
   './SuperMario/data/extract7z.js',
+  './SuperMario/data/compression/extract7z.js',
   './SuperMario/data/cores/fceumm-wasm.data'
 ];
 self.addEventListener('install', event => {
