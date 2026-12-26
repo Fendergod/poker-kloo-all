@@ -215,9 +215,9 @@ function dieSVG(v,frz,foreign){
         }
       }
     };
-    let s0=await getR();if(!s0){list.innerHTML="Ошибка Firebase";return;}
+    let s0=await getR();if(!s0){list.innerHTML="Ошибка Firebase";try{if(window.parent!==window)window.parent.postMessage({type:"pk-online-lobby-ready"},location.origin);}catch(e){}return;}
     if(hasExpiredSeat(s0)){await cleanupExpiredSeats();s0=await getR()||s0;}
-    renderRows(s0);
+    renderRows(s0);try{if(window.parent!==window)window.parent.postMessage({type:"pk-online-lobby-ready"},location.origin);}catch(e){}
     if(lobbyTimer)clearInterval(lobbyTimer);
     lobbyTimer=setInterval(async()=>{if(m.style.display==="none"){clearInterval(lobbyTimer);lobbyTimer=null;return;}let sn=await getR();if(sn&&hasExpiredSeat(sn)){await cleanupExpiredSeats();sn=await getR()||sn;}if(sn)renderRows(sn);},1500);
   }
