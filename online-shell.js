@@ -15,11 +15,11 @@
   function runtimePath(target){
     return path.replace(/\/(?:2D|3D)\/online\//,"/"+target+"/online/").replace(/\/(mobile|tablet|ios)\.html$/,"/"+device+"-runtime.html");
   }
-  function versioned(url){var u=new URL(url,location.origin);u.searchParams.set("pk_runtime","5");return u.pathname+u.search+u.hash;}
+  function versioned(url){var u=new URL(url,location.origin);u.searchParams.set("pk_runtime","6");return u.pathname+u.search+u.hash;}
   function makeFrame(id){
     var f=document.createElement("iframe");
     f.id=id;f.title="Poker KLOO Online";
-    f.setAttribute("allow","fullscreen; autoplay; clipboard-read; clipboard-write");
+    f.setAttribute("allow","fullscreen; orientation-lock; autoplay; clipboard-read; clipboard-write");
     f.setAttribute("allowfullscreen","");
     f.setAttribute("webkitallowfullscreen","");
     f.style.cssText="position:absolute;inset:0;display:block;width:100%;height:100%;border:0;margin:0;padding:0;background:#000;opacity:1;transition:opacity .14s ease;";
