@@ -2586,7 +2586,7 @@ html:not(.ios-standalone) #splash-hint {
 #app-mode-toggle.is-online .mode-switch:after { left:49px !important; background:#FFEA00 !important; }
 #app-mode-toggle .mode-side { transition:color .15s ease !important; }
 </style>
-<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{});navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(()=>{});});</script>
 
 <style id="v164-offline-visual-fix">
 /* Геометрия переключателя: соответствует штатному .t-sw */
