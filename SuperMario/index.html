@@ -42,9 +42,9 @@ window.EJS_disableLocalStorage=false;
 (() => {
   const hideProgress = () => {
     document.querySelectorAll('.ejs_loading_text:not(.ejs_error_text)').forEach(el => {
-      el.style.setProperty('display', 'none', 'important');
-      el.style.setProperty('visibility', 'hidden', 'important');
-      el.style.setProperty('opacity', '0', 'important');
+      if (el.style.getPropertyValue('display') !== 'none' || el.style.getPropertyPriority('display') !== 'important') el.style.setProperty('display', 'none', 'important');
+      if (el.style.getPropertyValue('visibility') !== 'hidden' || el.style.getPropertyPriority('visibility') !== 'important') el.style.setProperty('visibility', 'hidden', 'important');
+      if (el.style.getPropertyValue('opacity') !== '0' || el.style.getPropertyPriority('opacity') !== 'important') el.style.setProperty('opacity', '0', 'important');
     });
   };
   new MutationObserver(hideProgress).observe(document.documentElement, {
