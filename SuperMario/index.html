@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Super Mario Bros. — EmulatorJS</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090909;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+#shell{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+#game{width:min(100vw,177.7778vh);height:min(56.25vw,calc(100dvh - 54px));max-width:100%;aspect-ratio:16/9;background:#000;position:relative}
+#game canvas{width:100%!important;height:100%!important;object-fit:contain}
+#bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{background:#bd8c25;color:#111;border:0;border-radius:7px;padding:10px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+#hint{font-size:12px;color:#aaa;text-align:center}
+</style>
+</head><body><main id="shell"><div id="game"></div><div id="bar"><button id="fullscreen">ПОЛНЫЙ ЭКРАН</button><button id="restart">ПЕРЕЗАПУСК</button></div><div id="hint">← → движение · ↑ вверх · X / ПРОБЕЛ прыжок · Z бег/огонь · Enter Start</div></main>
+<script>
+window.EJS_player='#game';
+window.EJS_core='fceumm';
+window.EJS_gameUrl='./supermario.nes';
+window.EJS_gameName='Super Mario Bros.';
+window.EJS_pathtodata='./data/';
+window.EJS_language='en-US';
+window.EJS_disableAutoLang=false;
+window.EJS_startOnLoaded=false;
+window.EJS_volume=0.8;
+// Prefer the locally bundled WebGL2 core and disable threaded-core selection.
+window.EJS_defaultOptions={webgl2Enabled:'enabled',ejs_threads:'disabled'};
+window.EJS_threads=false;
+// Ignore stale per-game settings saved by earlier test builds.
+window.EJS_disableLocalStorage=true;
+</script>
+<script src="./data/loader.js"></script>
+<script>
+// Add Space as an extra jump button. EmulatorJS maps Z to the NES A button by default.
+(() => {
+  const game = document.getElementById('game');
+  const sendKey = (type) => {
+    const event = new KeyboardEvent(type, {
+      key: 'z', code: 'KeyZ', keyCode: 90, which: 90,
+      bubbles: true, cancelable: true
+    });
+    game.dispatchEvent(event);
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.code !== 'Space' && event.key !== ' ') return;
+    if (event.repeat) return;
+    if (event.target.closest && event.target.closest('button, input, textarea, select')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    sendKey('keydown');
+  }, true);
+  document.addEventListener('keyup', (event) => {
+    if (event.code !== 'Space' && event.key !== ' ') return;
+    if (event.target.closest && event.target.closest('button, input, textarea, select')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    sendKey('keyup');
+  }, true);
+})();
+document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('game');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
+document.getElementById('restart').addEventListener('click',()=>location.reload());
+</script></body></html>
