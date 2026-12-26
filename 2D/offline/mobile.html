@@ -2056,13 +2056,7 @@ exitLeaderView = function() {
 #splash {
   background: #0b0704 url("Zastavka.png") center center / 100% 100% no-repeat !important;
 }
-#sp-fs-btn {
-  position: absolute; top: 2.2%; right: 2.5%;
-  width: clamp(42px, 6vmin, 60px); height: clamp(42px, 6vmin, 60px);
-  background: rgba(15,15,15,0.78); border: 2.5px solid rgba(245,215,127,0.88);
-  border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  cursor: pointer; z-index: 950;
-}
+
 html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !important; }
 
 /* Пункт 11: Одинаково крупный шрифт надписи ВХОДА в вертикальном и перевёрнутом виде (через vmin) */
@@ -2158,12 +2152,7 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 
   if (!IS_IOS) {
     const sp = document.getElementById("splash");
-    if (sp && !document.getElementById("sp-fs-btn")) {
-      const btn = document.createElement("div"); btn.id = "sp-fs-btn";
-      btn.innerHTML = '<svg width="62%" height="62%" viewBox="0 0 24 24" fill="none" stroke="#F5D77F" stroke-width="2.4"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-      btn.onclick = (e) => { e.stopPropagation(); const d = document.documentElement; if (!document.fullscreenElement && !document.webkitFullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen).call(d); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
-      sp.appendChild(btn);
-    }
+
   }
 })();
 </script>
