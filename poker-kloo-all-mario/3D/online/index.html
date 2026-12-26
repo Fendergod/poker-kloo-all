@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<title>Покер на костях</title>
+<style>html,body{margin:0;padding:0;background:#000;width:100%;height:100%;overflow:hidden;}</style>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.update(); });
+    });
+  }
+  var mode = "3D";
+  try {
+    mode = localStorage.getItem("pk_online_view_mode") === "2D" ? "2D" : "3D";
+    if (!localStorage.getItem("pk_online_view_mode")) localStorage.setItem("pk_online_view_mode", "3D");
+  } catch(e) {}
+  var ua = navigator.userAgent || "";
+  var isIPhone = /iPhone|iPod/i.test(ua);
+  var isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+  var minSide = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight);
+  var versions = mode === "2D" ? {tablet:"149", ios:"148", mobile:"148"} : {tablet:"165", ios:"158", mobile:"160"};
+  var page = "tablet.html?v=" + versions.tablet;
+  if (isIPhone) page = "ios.html?v=" + versions.ios;
+  else if (isTouch && !isIPad && minSide < 600) page = "mobile.html?v=" + versions.mobile;
+  var root = location.pathname.replace(/(?:2D|3D)\/online\/index\.html$/, "");
+  location.replace(root + mode + "/online/" + page);
+})();
+</script></head><body></body></html>
