@@ -8,8 +8,10 @@
 #shell{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
 #game{width:min(100vw,177.7778vh);height:min(56.25vw,calc(100dvh - 54px));max-width:100%;aspect-ratio:16/9;background:#000;position:relative}
 #game canvas{width:100%!important;height:100%!important;object-fit:contain}
-/* EmulatorJS appends its loading/progress text to the player container's parent, not necessarily #game. Hide it globally while keeping core loading active. */
-.ejs_loading_text{display:none!important;visibility:hidden!important}
+/* Hide EmulatorJS progress labels wherever it appends them. Keep actual startup errors visible. */
+html body .ejs_loading_text:not(.ejs_error_text){display:none!important;visibility:hidden!important;opacity:0!important}
+/* EmulatorJS may create/update the node after its stylesheet loads. */
+
 #bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 button{background:#bd8c25;color:#111;border:0;border-radius:7px;padding:10px 18px;font-size:15px;font-weight:bold;cursor:pointer}
 #hint{font-size:12px;color:#aaa;text-align:center}
@@ -35,6 +37,23 @@ window.EJS_threads=false;
 window.EJS_disableLocalStorage=false;
 </script>
 <script src="./data/loader.js"></script>
+<script>
+/* Enforce hidden progress labels even if EmulatorJS injects/rewrites them after startup. */
+(() => {
+  const hideProgress = () => {
+    document.querySelectorAll('.ejs_loading_text:not(.ejs_error_text)').forEach(el => {
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+      el.style.setProperty('opacity', '0', 'important');
+    });
+  };
+  new MutationObserver(hideProgress).observe(document.documentElement, {
+    subtree: true, childList: true, attributes: true,
+    attributeFilter: ['class', 'style']
+  });
+  hideProgress();
+})();
+</script>
 <script>
 // Embedded mode fills the Poker overlay; standalone mode keeps its helper controls.
 const embeddedMode = new URLSearchParams(location.search).get('embedded') === '1';
