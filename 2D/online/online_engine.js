@@ -157,7 +157,7 @@ function dieSVG(v,frz,foreign){
     let m=document.getElementById("modal-onl-lobby");
     if(!m){
       m=document.createElement("div");m.id="modal-onl-lobby";m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:999999;display:flex;align-items:center;justify-content:center;padding:14px;";
-      m.innerHTML=`<div style="background:#141414;border:2.5px solid #FFD54F;border-radius:16px;padding:18px;width:100%;max-width:360px;color:#FFF;font-family:'BookmanLocal',serif;text-align:center;"><div id="onl-view-switch" style="display:flex;justify-content:center;gap:7px;margin:0 0 10px;"><button id="onl-view-2d" type="button">2D</button><button id="onl-view-3d" type="button">3D</button></div><div id="onl-lobby-hdr" style="color:#FFD54F;font-size:20px;font-weight:900;margin-bottom:10px;cursor:pointer;user-select:none;">ОНЛАЙН-СТОЛ</div><input id="onl-nick-inp" type="text" readonly placeholder="СТОЛ ПУСТ" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border-radius:10px;border:2px solid #FFD54F;background:#000;color:#FFEA00;font-family:inherit;font-size:15px;font-weight:900;text-align:center;outline:none;pointer-events:none;"><div id="onl-seats" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div><div style="display:flex;gap:8px;"><button id="onl-watch" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #888;background:#222;color:#EEE;font-weight:bold;cursor:pointer;">НАБЛЮДАТЬ</button><button id="onl-back" style="padding:10px 14px;border-radius:10px;border:1.5px solid #666;background:#1a1a1a;color:#AAA;font-weight:bold;cursor:pointer;">НАЗАД</button></div></div>`;
+      m.innerHTML=`<div style="background:#141414;border:2.5px solid #FFD54F;border-radius:16px;padding:18px;width:100%;max-width:360px;color:#FFF;font-family:'BookmanLocal',serif;text-align:center;"><div id="onl-view-switch" style="display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 0 10px;"><button id="onl-view-2d" type="button">2D</button><div id="onl-lobby-hdr" style="flex:1;min-width:0;color:#FFD54F;font-size:20px;font-weight:900;margin:0;cursor:pointer;user-select:none;text-align:center;white-space:nowrap;">ОНЛАЙН-СТОЛ</div><button id="onl-view-3d" type="button">3D</button></div><input id="onl-nick-inp" type="text" readonly placeholder="СТОЛ ПУСТ" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border-radius:10px;border:2px solid #FFD54F;background:#000;color:#FFEA00;font-family:inherit;font-size:15px;font-weight:900;text-align:center;outline:none;pointer-events:none;"><div id="onl-seats" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div><div style="display:flex;gap:8px;"><button id="onl-watch" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #888;background:#222;color:#EEE;font-weight:bold;cursor:pointer;">НАБЛЮДАТЬ</button><button id="onl-back" style="padding:10px 14px;border-radius:10px;border:1.5px solid #666;background:#1a1a1a;color:#AAA;font-weight:bold;cursor:pointer;">НАЗАД</button></div></div>`;
       document.body.appendChild(m);
       const currentMode = location.pathname.indexOf("/2D/") >= 0 ? "2D" : "3D";
       const mode2 = document.getElementById("onl-view-2d"), mode3 = document.getElementById("onl-view-3d");
@@ -180,6 +180,7 @@ function dieSVG(v,frz,foreign){
           localStorage.setItem("pk_online_view_mode", targetMode);
         } catch (e) {}
         const nextPath = location.pathname.replace("/" + currentMode + "/", "/" + targetMode + "/");
+        try { sessionStorage.setItem("pk_reopen_online_lobby", "1"); } catch (e) {}
         location.replace(nextPath + location.search + location.hash);
       };
       if (mode2) mode2.onclick = ev => { ev.stopPropagation(); changeOnlineMode("2D"); };
@@ -221,6 +222,7 @@ function dieSVG(v,frz,foreign){
     lobbyTimer=setInterval(async()=>{if(m.style.display==="none"){clearInterval(lobbyTimer);lobbyTimer=null;return;}let sn=await getR();if(sn&&hasExpiredSeat(sn)){await cleanupExpiredSeats();sn=await getR()||sn;}if(sn)renderRows(sn);},1500);
   }
   window.openLobby=openLobby;
+  try { if (sessionStorage.getItem("pk_reopen_online_lobby") === "1") { sessionStorage.removeItem("pk_reopen_online_lobby"); setTimeout(() => openLobby(), 0); } } catch (e) {}
 
   function lockNames(){
     document.querySelectorAll(".p-name").forEach(el=>{el.readOnly=true;el.disabled=true;el.tabIndex=-1;el.style.pointerEvents="none";el.style.cursor="default";});
