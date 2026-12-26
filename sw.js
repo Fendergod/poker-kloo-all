@@ -1,7 +1,8 @@
 const PREFIX = 'poker-kloo-mario-assets-';
-const CACHE = PREFIX + 'v3';
+const CACHE = PREFIX + 'v4';
 const ASSETS = [
   './SuperMario/index.html',
+  './SuperMario/mario.png',
   './SuperMario/supermario.nes',
   './SuperMario/data/loader.js',
   './SuperMario/data/emulator.min.js',
