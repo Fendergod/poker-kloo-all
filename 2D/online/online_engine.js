@@ -157,8 +157,34 @@ function dieSVG(v,frz,foreign){
     let m=document.getElementById("modal-onl-lobby");
     if(!m){
       m=document.createElement("div");m.id="modal-onl-lobby";m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:999999;display:flex;align-items:center;justify-content:center;padding:14px;";
-      m.innerHTML=`<div style="background:#141414;border:2.5px solid #FFD54F;border-radius:16px;padding:18px;width:100%;max-width:360px;color:#FFF;font-family:'BookmanLocal',serif;text-align:center;"><div id="onl-lobby-hdr" style="color:#FFD54F;font-size:20px;font-weight:900;margin-bottom:10px;cursor:pointer;user-select:none;">ОНЛАЙН-СТОЛ</div><input id="onl-nick-inp" type="text" readonly placeholder="СТОЛ ПУСТ" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border-radius:10px;border:2px solid #FFD54F;background:#000;color:#FFEA00;font-family:inherit;font-size:15px;font-weight:900;text-align:center;outline:none;pointer-events:none;"><div id="onl-seats" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div><div style="display:flex;gap:8px;"><button id="onl-watch" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #888;background:#222;color:#EEE;font-weight:bold;cursor:pointer;">НАБЛЮДАТЬ</button><button id="onl-back" style="padding:10px 14px;border-radius:10px;border:1.5px solid #666;background:#1a1a1a;color:#AAA;font-weight:bold;cursor:pointer;">НАЗАД</button></div></div>`;
+      m.innerHTML=`<div style="background:#141414;border:2.5px solid #FFD54F;border-radius:16px;padding:18px;width:100%;max-width:360px;color:#FFF;font-family:'BookmanLocal',serif;text-align:center;"><div id="onl-view-switch" style="display:flex;justify-content:center;gap:7px;margin:0 0 10px;"><button id="onl-view-2d" type="button">2D</button><button id="onl-view-3d" type="button">3D</button></div><div id="onl-lobby-hdr" style="color:#FFD54F;font-size:20px;font-weight:900;margin-bottom:10px;cursor:pointer;user-select:none;">ОНЛАЙН-СТОЛ</div><input id="onl-nick-inp" type="text" readonly placeholder="СТОЛ ПУСТ" style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border-radius:10px;border:2px solid #FFD54F;background:#000;color:#FFEA00;font-family:inherit;font-size:15px;font-weight:900;text-align:center;outline:none;pointer-events:none;"><div id="onl-seats" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div><div style="display:flex;gap:8px;"><button id="onl-watch" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #888;background:#222;color:#EEE;font-weight:bold;cursor:pointer;">НАБЛЮДАТЬ</button><button id="onl-back" style="padding:10px 14px;border-radius:10px;border:1.5px solid #666;background:#1a1a1a;color:#AAA;font-weight:bold;cursor:pointer;">НАЗАД</button></div></div>`;
       document.body.appendChild(m);
+      const currentMode = location.pathname.indexOf("/2D/") >= 0 ? "2D" : "3D";
+      const mode2 = document.getElementById("onl-view-2d"), mode3 = document.getElementById("onl-view-3d");
+      const paintModeButtons = () => {
+        [[mode2, currentMode === "2D"], [mode3, currentMode === "3D"]].forEach(([btn, active]) => {
+          if (!btn) return;
+          btn.style.cssText = "min-width:58px;padding:7px 18px;border-radius:8px;border:1.5px solid #FFD54F;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;" +
+            (active ? "background:linear-gradient(180deg,#FFD54F,#FF9800);color:#241600;box-shadow:0 0 10px rgba(255,193,7,.35);" : "background:#222;color:#F5D77F;");
+        });
+      };
+      const changeOnlineMode = targetMode => {
+        if (targetMode === currentMode) return;
+        try {
+          const from = currentMode === "2D" ? "pktest_" : "pknew_";
+          const to = targetMode === "2D" ? "pktest_" : "pknew_";
+          ["uid", "myname", "nick"].forEach(key => {
+            const value = localStorage.getItem(from + key);
+            if (value !== null) localStorage.setItem(to + key, value);
+          });
+          localStorage.setItem("pk_online_view_mode", targetMode);
+        } catch (e) {}
+        const nextPath = location.pathname.replace("/" + currentMode + "/", "/" + targetMode + "/");
+        location.replace(nextPath + location.search + location.hash);
+      };
+      if (mode2) mode2.onclick = ev => { ev.stopPropagation(); changeOnlineMode("2D"); };
+      if (mode3) mode3.onclick = ev => { ev.stopPropagation(); changeOnlineMode("3D"); };
+      paintModeButtons();
       let lastTap=0;const hdr=document.getElementById("onl-lobby-hdr");
       if(hdr)hdr.addEventListener("pointerup",ev=>{ev.stopPropagation();const now=Date.now();if(now-lastTap<400){lastTap=0;adminDelMode=!adminDelMode;renderRows(st);}else lastTap=now;});
       document.getElementById("onl-watch").onclick=ev=>{ev.stopPropagation();clearInterval(lobbyTimer);lobbyTimer=null;adminDelMode=false;slot=99;m.style.display="none";enterG();};
