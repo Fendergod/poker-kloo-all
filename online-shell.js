@@ -21,7 +21,7 @@
     if(!data||data.type!=="pk-online-mode-switch"||!(data.targetMode==="2D"||data.targetMode==="3D"))return;
     var next;
     try{next=new URL(data.nextPath,location.origin);}catch(e){return;}
-    if(next.origin!==location.origin||!/^\/(?:[^/]+\/)*(?:2D|3D)\/online\/(?:mobile|tablet|ios)\.html$/.test(next.pathname))return;
+    if(next.origin!==location.origin||!/^\/(?:[^/]+\/)*(?:2D|3D)\/online\/(?:mobile|tablet|ios)(?:-runtime)?\.html$/.test(next.pathname))return;
     var targetRuntime=next.pathname.replace(/\/(mobile|tablet|ios)(?:-runtime)?\.html$/,"/"+device+"-runtime.html");
     try{localStorage.setItem("pk_online_view_mode",data.targetMode);}catch(e){}
     frame.src=targetRuntime+next.search+next.hash;
