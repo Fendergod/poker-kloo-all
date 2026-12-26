@@ -8,6 +8,9 @@
 #shell{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
 #game{width:min(100vw,177.7778vh);height:min(56.25vw,calc(100dvh - 54px));max-width:100%;aspect-ratio:16/9;background:#000;position:relative}
 #game canvas{width:100%!important;height:100%!important;object-fit:contain}
+/* Keep EmulatorJS bottom controls completely hidden unless the player double-taps the game. */
+#game .ejs_menu_bar{visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+html.mario-menu-manual #game .ejs_menu_bar{visibility:visible!important;pointer-events:auto!important;opacity:1!important}
 /* Hide EmulatorJS progress labels wherever it appends them. Keep actual startup errors visible. */
 html body .ejs_loading_text:not(.ejs_error_text){display:none!important;visibility:hidden!important;opacity:0!important}
 /* EmulatorJS may create/update the node after its stylesheet loads. */
@@ -114,6 +117,43 @@ document.addEventListener('keydown', (event) => {
     sendKey('keyup');
   }, true);
 })();
+
+// The EmulatorJS bottom menu is hidden by default. A deliberate double-tap
+// on the game surface is the only gesture that reveals or hides it.
+(() => {
+  const game = document.getElementById('game');
+  let lastTap = 0;
+  let lastX = 0, lastY = 0;
+  let menuVisible = false;
+  game.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (event.target.closest && event.target.closest('button, input, textarea, select, .ejs_menu_bar')) return;
+    const now = Date.now();
+    const closeEnough = Math.hypot(event.clientX - lastX, event.clientY - lastY) < 36;
+    if (now - lastTap < 420 && closeEnough) {
+      event.preventDefault();
+      event.stopPropagation();
+      menuVisible = !menuVisible;
+      document.documentElement.classList.toggle('mario-menu-manual', menuVisible);
+      const menu = window.EJS_emulator && window.EJS_emulator.menu;
+      if (menu) {
+        if (menuVisible) menu.open(true);
+        else menu.close();
+      }
+      lastTap = 0;
+      return;
+    }
+    lastTap = now;
+    lastX = event.clientX;
+    lastY = event.clientY;
+  }, true);
+  // EmulatorJS normally reveals its bottom bar when the mouse moves.
+  // Stop only that mouse-movement trigger; keyboard/game input remains intact.
+  game.addEventListener('mousemove', (event) => {
+    event.stopImmediatePropagation();
+  }, true);
+})();
+
 document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('game');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
 document.getElementById('restart').addEventListener('click',()=>location.reload());
 </script></body></html>
