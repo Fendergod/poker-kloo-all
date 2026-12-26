@@ -2300,7 +2300,7 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
     if(!b)return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     try{
-      const p=window.parent,d=p.document,f=d.getElementById("pk-online-frame");
+      const p=window.parent,d=p.document,f=d.getElementById("pk-online-shell");
       if(!f)return;
       if(d.fullscreenElement===f||d.webkitFullscreenElement===f){
         (d.exitFullscreen||d.webkitExitFullscreen).call(d);
