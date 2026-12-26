@@ -11,6 +11,9 @@
 #bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 button{background:#bd8c25;color:#111;border:0;border-radius:7px;padding:10px 18px;font-size:15px;font-weight:bold;cursor:pointer}
 #hint{font-size:12px;color:#aaa;text-align:center}
+#shell.embedded{width:100vw;height:100dvh;padding:0;gap:0}
+#shell.embedded #game{width:100vw;height:100dvh;max-width:none;aspect-ratio:auto}
+#shell.embedded #bar,#shell.embedded #hint{display:none}
 </style>
 </head><body><main id="shell"><div id="game"></div><div id="bar"><button id="fullscreen">ПОЛНЫЙ ЭКРАН</button><button id="restart">ПЕРЕЗАПУСК</button></div><div id="hint">← → движение · ↑ вверх · X / ПРОБЕЛ прыжок · Z бег/огонь · Enter Start</div></main>
 <script>
@@ -21,16 +24,45 @@ window.EJS_gameName='Super Mario Bros.';
 window.EJS_pathtodata='./data/';
 window.EJS_language='en-US';
 window.EJS_disableAutoLang=false;
-window.EJS_startOnLoaded=false;
+window.EJS_startOnLoaded=true;
 window.EJS_volume=0.8;
 // Prefer the locally bundled WebGL2 core and disable threaded-core selection.
-window.EJS_defaultOptions={webgl2Enabled:'enabled',ejs_threads:'disabled'};
+window.EJS_defaultOptions={webgl2Enabled:'enabled',ejs_threads:'disabled',rewindEnabled:'enabled','rewind-granularity':'6'};
 window.EJS_threads=false;
 // Ignore stale per-game settings saved by earlier test builds.
 window.EJS_disableLocalStorage=false;
 </script>
 <script src="./data/loader.js"></script>
 <script>
+// Embedded mode fills the Poker overlay; standalone mode keeps its helper controls.
+const embeddedMode = new URLSearchParams(location.search).get('embedded') === '1';
+if (embeddedMode) document.getElementById('shell').classList.add('embedded');
+
+// R is reserved for EmulatorJS rewind and is handled only inside this Mario document.
+let rewindHeld = false;
+function setRewind(active) {
+  const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+  if (gm && typeof gm.simulateInput === 'function') gm.simulateInput(0, 28, active ? 1 : 0);
+}
+document.addEventListener('keydown', (event) => {
+  if (event.code !== 'KeyR' || event.repeat) return;
+  if (event.target.closest && event.target.closest('button, input, textarea, select')) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+  rewindHeld = true; setRewind(true);
+}, true);
+document.addEventListener('keyup', (event) => {
+  if (event.code !== 'KeyR') return;
+  event.preventDefault(); event.stopImmediatePropagation();
+  rewindHeld = false; setRewind(false);
+}, true);
+window.addEventListener('blur', () => { if (rewindHeld) { rewindHeld = false; setRewind(false); } });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && window.parent !== window) {
+    event.preventDefault(); event.stopImmediatePropagation();
+    window.parent.postMessage({type:'poker-kloo-mario-exit'}, '*');
+  }
+}, true);
+
 // Add Space as an extra jump button. EmulatorJS maps Z to the NES A button by default.
 (() => {
   const game = document.getElementById('game');
