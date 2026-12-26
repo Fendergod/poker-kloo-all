@@ -782,7 +782,7 @@ function switchAppMode(e){
   if(e)e.stopPropagation();
   const toggle=document.getElementById("app-mode-toggle");
   if(toggle){toggle.classList.remove("is-online");toggle.querySelectorAll(".mode-side")[0]?.classList.add("active");toggle.querySelectorAll(".mode-side")[1]?.classList.remove("active");toggle.setAttribute("aria-pressed","false");}
-  setTimeout(()=>{top.location.href="../offline/ios.html?from=online";},180);
+  setTimeout(()=>{top.location.href=location.origin+location.pathname.replace("/online/","/offline/").replace("-runtime","")+"?from=online";},180);
 }
 function onSplashClick(e) { if (!e.target.closest(".sp-btn") && e.target.id !== "sp-yt") closeSplash(); }
 function closeSplash() { splashVisible = false; stopMusic(); document.getElementById("splash").style.display = "none"; if (window.Android && Android.setOrient) Android.setOrient(getCfg().orient); setTimeout(fitStage, 150); }
