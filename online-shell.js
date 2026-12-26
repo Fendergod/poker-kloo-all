@@ -24,7 +24,7 @@
     f.style.cssText="position:absolute;inset:0;display:block;width:100%;height:100%;border:0;margin:0;padding:0;background:#000;opacity:1;transition:opacity .14s ease;";
     return f;
   }
-  activeFrame.src=runtimePath(mode)+location.search+location.hash;
+  activeFrame.src=versioned(runtimePath(mode)+location.search+location.hash);
   window.addEventListener("message",function(event){
     if(event.origin!==location.origin)return;
     var data=event.data;
@@ -42,7 +42,7 @@
       pendingFrame.style.opacity="0";
       pendingFrame.style.pointerEvents="none";
       host.appendChild(pendingFrame);
-      pendingFrame.src=targetRuntime+next.search+next.hash;
+      pendingFrame.src=versioned(targetRuntime+next.search+next.hash);
       return;
     }
     if(data.type==="pk-online-lobby-ready"&&pendingFrame&&event.source===pendingFrame.contentWindow){
