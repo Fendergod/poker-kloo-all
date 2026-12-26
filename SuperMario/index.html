@@ -147,11 +147,8 @@ document.addEventListener('keydown', (event) => {
     lastX = event.clientX;
     lastY = event.clientY;
   }, true);
-  // EmulatorJS normally reveals its bottom bar when the mouse moves.
-  // Stop only that mouse-movement trigger; keyboard/game input remains intact.
-  game.addEventListener('mousemove', (event) => {
-    event.stopImmediatePropagation();
-  }, true);
+  // Do not intercept EmulatorJS mouse events: its own input handlers
+  // must remain untouched (including rewind and controller input).
 })();
 
 document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('game');if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{document.exitFullscreen()}});
