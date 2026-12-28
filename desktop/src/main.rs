@@ -10,6 +10,8 @@ use winit::{
     window::{Fullscreen, Window, WindowAttributes},
 };
 use wry::{WebContext, WebView, WebViewBuilder};
+#[cfg(target_os = "windows")]
+use wry::WebViewBuilderExtWindows;
 
 static WEB_ROOT: Dir<'_> = include_dir!("$OUT_DIR/webroot");
 
@@ -76,8 +78,8 @@ const INIT_SCRIPT: &str = r##"
 })();
 "##;
 
-#[derive(Debug)]
-enum UserEvent { ShowWindow, Exit }
+#[(derive(Debug))]
+enum UserEvent { ShowWindow }
 
 struct App {
     window: Option<Window>,
@@ -132,7 +134,6 @@ impl ApplicationHandler<UserEvent> for App {
                 window.set_visible(true);
                 window.focus_window();
             },
-            UserEvent::Exit => _event_loop.exit(),
         }
     }
 
