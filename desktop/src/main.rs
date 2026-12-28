@@ -103,7 +103,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             })();
             "##,
         )
-        .with_ipc_handler(|_window, request| {
+        .with_ipc_handler(|request| {
             if request.body() == "pk-close-app" {
                 std::process::exit(0);
             }
