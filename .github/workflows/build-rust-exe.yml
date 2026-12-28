@@ -1,0 +1,41 @@
+name: Build Poker KLOO ALL for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - rust-windows-exe
+    paths:
+      - "desktop/**"
+      - "2D/**"
+      - "3D/**"
+      - "SuperMario/**"
+      - "index.html"
+      - "online-shell.js"
+      - "sw.js"
+      - ".github/workflows/build-rust-exe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release EXE
+        working-directory: desktop
+        run: cargo build --release
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poker-KLOO-ALL-Rust-Windows
+          path: desktop/target/release/poker-kloo-all.exe
+          if-no-files-found: error
+          retention-days: 30
