@@ -49,27 +49,64 @@ const INIT_SCRIPT: &str = r##"
 (() => {
   const install = () => {
     const host = document.head || document.documentElement;
-    if (!host || document.getElementById("pk-rust-window-cleanup")) return;
-    const style = document.createElement("style");
-    style.id = "pk-rust-window-cleanup";
-    style.textContent = `
-      html, body { margin:0!important; padding:0!important; width:100%!important; height:100%!important; overflow:hidden!important; scrollbar-width:none!important; }
-      html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
-      #root, #stage, #stage.land, #stage.port { outline:none!important; box-shadow:none!important; }
-      #stage.land, #stage.port { border:0!important; padding:0!important; }
-    `;
-    host.appendChild(style);
+    if (host && !document.getElementById("pk-rust-window-cleanup")) {
+      const style = document.createElement("style");
+      style.id = "pk-rust-window-cleanup";
+      style.textContent = `
+        html, body { margin:0!important; padding:0!important; width:100%!important; height:100%!important; overflow:hidden!important; scrollbar-width:none!important; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
+        #root, #stage, #stage.land, #stage.port { outline:none!important; box-shadow:none!important; }
+        #stage.land, #stage.port { border:0!important; padding:0!important; }
+      `;
+      host.appendChild(style);
+    }
+
+    const splash = document.getElementById("splash");
+    if (!splash) return;
+    let button = document.getElementById("sp-fs-btn");
+    if (!button) {
+      button = document.createElement("div");
+      button.id = "sp-fs-btn";
+      button.style.cssText = [
+        "position:absolute","top:2.2%","right:2.5%",
+        "width:clamp(42px,6vh,60px)","height:clamp(42px,6vh,60px)",
+        "z-index:950","display:flex","align-items:center",
+        "justify-content:center","box-sizing:border-box",
+        "background:rgba(15,15,15,.78)",
+        "border:2.5px solid rgba(245,215,127,.88)",
+        "border-radius:12px","cursor:pointer","pointer-events:auto"
+      ].join(";");
+      splash.appendChild(button);
+    }
+    if (button.dataset.pkRustCloseInstalled === "1") return;
+    button.dataset.pkRustCloseInstalled = "1";
+    const mark = document.createElement("span");
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "×";
+    mark.style.cssText = "font:900 34px/1 Arial,sans-serif;color:#F5D77F;text-shadow:0 1px 3px #000";
+    button.replaceChildren(mark);
+    button.setAttribute("role", "button");
+    button.setAttribute("aria-label", "Закрыть приложение");
+    button.title = "Закрыть приложение";
   };
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, {once:true});
   install();
-  new MutationObserver(install).observe(document.documentElement, {childList:true,subtree:true});
+  if (document.documentElement) new MutationObserver(install).observe(document.documentElement, {childList:true,subtree:true});
+
   document.addEventListener("click", event => {
     const button = event.target && event.target.closest ? event.target.closest("#sp-fs-btn") : null;
     if (!button) return;
-    event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
-    if (window !== window.top) window.top.postMessage({type:"pk-rust-close-app"}, location.origin);
-    else if (window.ipc && typeof window.ipc.postMessage === "function") window.ipc.postMessage("pk-close-app");
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    if (window !== window.top) {
+      window.top.postMessage({type:"pk-rust-close-app"}, location.origin);
+    } else if (window.ipc && typeof window.ipc.postMessage === "function") {
+      window.ipc.postMessage("pk-close-app");
+    }
   }, true);
+
   window.addEventListener("message", event => {
     if (window !== window.top || event.origin !== location.origin) return;
     if (!event.data || event.data.type !== "pk-rust-close-app") return;
@@ -107,7 +144,7 @@ impl ApplicationHandler<UserEvent> for App {
             self.web_context.as_mut().expect("WebView context missing"))
             .with_url(&self.origin)
             .with_background_color((0, 0, 0, 255))
-            .with_initialization_script(INIT_SCRIPT)
+            .with_initialization_script_for_main_only(INIT_SCRIPT, false)
             .with_on_page_load_handler(move |event, _url| {
                 if matches!(event, wry::PageLoadEvent::Finished) {
                     let _ = proxy.send_event(UserEvent::ShowWindow);
