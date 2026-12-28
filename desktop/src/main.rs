@@ -72,16 +72,25 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             (() => {
               const install = () => {
                 const button = document.getElementById("sp-fs-btn");
-                if (!button || button.dataset.pkCloseApp === "1") return;
-                button.dataset.pkCloseApp = "1";
+                if (!button) return;
                 button.innerHTML = '<span aria-hidden="true" style="font:900 34px/1 Arial,sans-serif;color:#F5D77F;text-shadow:0 1px 3px #000">×</span>';
                 button.setAttribute("role", "button");
                 button.setAttribute("aria-label", "Закрыть приложение");
                 button.title = "Закрыть приложение";
+                button.style.cursor = "pointer";
               };
-              new MutationObserver(install).observe(document.documentElement, {
-                childList: true, subtree: true
-              });
+              const observe = () => {
+                if (!document.documentElement) return;
+                new MutationObserver(install).observe(document.documentElement, {
+                  childList: true, subtree: true
+                });
+                install();
+              };
+              if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", observe, { once: true });
+              } else {
+                observe();
+              }
               document.addEventListener("click", event => {
                 const button = event.target && event.target.closest
                   ? event.target.closest("#sp-fs-btn") : null;
@@ -91,7 +100,6 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
                 event.stopImmediatePropagation();
                 window.ipc.postMessage("pk-close-app");
               }, true);
-              install();
             })();
             "#,
         )
