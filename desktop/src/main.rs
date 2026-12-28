@@ -138,8 +138,7 @@ impl ApplicationHandler<UserEvent> for App {
             .with_title("Poker KLOO ALL")
             .with_visible(false)
             .with_decorations(false)
-            .with_inner_size(monitor.size())
-            .with_position(monitor.position());
+            .with_fullscreen(Some(winit::window::Fullscreen::Borderless(Some(monitor))));
 
         let window = event_loop.create_window(attrs).expect("failed to create Poker KLOO window");
 
