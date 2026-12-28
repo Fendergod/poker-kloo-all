@@ -78,7 +78,7 @@ const INIT_SCRIPT: &str = r##"
 })();
 "##;
 
-#[(derive(Debug))]
+#[derive(Debug)]
 enum UserEvent { ShowWindow }
 
 struct App {
