@@ -39,3 +39,14 @@ jobs:
           path: desktop/target/release/poker-kloo-all.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: Package complete build project
+        run: git archive --format=zip --output=Poker-KLOO-ALL-Rust-Source-PROJECT.zip HEAD desktop .github 2D 3D SuperMario index.html online-shell.js sw.js
+
+      - name: Upload source project
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poker-KLOO-ALL-Rust-Source-PROJECT
+          path: Poker-KLOO-ALL-Rust-Source-PROJECT.zip
+          if-no-files-found: error
+          retention-days: 30
