@@ -5,6 +5,7 @@ use tiny_http::{Header, Response, Server};
 use url::Url;
 use winit::{
     application::ApplicationHandler,
+    dpi::LogicalSize,
     event::WindowEvent,
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy},
     window::{Fullscreen, Window, WindowAttributes},
@@ -134,7 +135,9 @@ impl ApplicationHandler<UserEvent> for App {
         // create the hidden window first, then enter borderless fullscreen immediately.
         let attrs: WindowAttributes = Window::default_attributes()
             .with_title("Poker KLOO ALL")
-            .with_visible(false);
+            .with_visible(false)
+            .with_inner_size(LogicalSize::new(1440.0, 900.0))
+            .with_min_inner_size(LogicalSize::new(960.0, 640.0));
 
         let window = event_loop.create_window(attrs).expect("failed to create Poker KLOO window");
         window.set_fullscreen(Some(Fullscreen::Borderless(None)));
