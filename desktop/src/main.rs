@@ -7,6 +7,7 @@ use winit::{
     application::ApplicationHandler,
     event::WindowEvent,
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy},
+    dpi::LogicalSize,
     window::{Fullscreen, Window, WindowAttributes},
 };
 use wry::{WebContext, WebView, WebViewBuilder};
@@ -134,7 +135,7 @@ impl ApplicationHandler<UserEvent> for App {
             .with_title("Poker KLOO ALL")
             .with_visible(false)
             .with_decorations(false)
-            .with_fullscreen(Some(Fullscreen::Borderless(None)));
+            .with_inner_size(LogicalSize::new(1440.0, 900.0));
 
         let window = event_loop.create_window(attrs).expect("failed to create Poker KLOO window");
         window.set_fullscreen(Some(Fullscreen::Borderless(None)));
@@ -167,7 +168,6 @@ impl ApplicationHandler<UserEvent> for App {
     fn user_event(&mut self, _event_loop: &ActiveEventLoop, event: UserEvent) {
         match event {
             UserEvent::ShowWindow => if let Some(window) = &self.window {
-                window.set_fullscreen(Some(Fullscreen::Borderless(None)));
                 window.set_visible(true);
                 window.focus_window();
             },
