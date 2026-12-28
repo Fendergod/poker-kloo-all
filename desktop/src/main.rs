@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use include_dir::{include_dir, Dir};
 use percent_encoding::percent_decode_str;
 use std::{error::Error, net::SocketAddr, path::PathBuf, thread};
@@ -145,7 +147,7 @@ impl ApplicationHandler<UserEvent> for App {
         let proxy = self.proxy.clone();
         let mut builder = WebViewBuilder::new_with_web_context(
             self.web_context.as_mut().expect("WebView context missing"))
-            .with_url(&self.origin)
+            .with_url(&format!("{}3D/online/index.html", self.origin))
             .with_background_color((0, 0, 0, 255))
             .with_initialization_script_for_main_only(INIT_SCRIPT, false)
             .with_on_page_load_handler(move |event, _url| {
