@@ -13,7 +13,7 @@ use wry::WebViewBuilder;
 
 static WEB_ROOT: Dir<'_> = include_dir!("$OUT_DIR/webroot");
 
-fn start_local_server() -> Result<String, Box<dyn Error>> {
+fn start_local_server() -> Result<String, Box<dyn Error + Send + Sync>> {
     let server = Server::http("127.0.0.1:0")?;
     let address: SocketAddr = server
         .server_addr()
@@ -56,7 +56,7 @@ fn start_local_server() -> Result<String, Box<dyn Error>> {
     Ok(base_url)
 }
 
-fn main() -> Result<(), Box<dyn Error>> {
+fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let start_url = start_local_server()?;
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
@@ -66,7 +66,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         .build(&event_loop)?;
 
     let _webview = WebViewBuilder::new()
-        .with_url(&start_url)?
+        .with_url(&start_url)
         .build(&window)?;
 
     event_loop.run(move |event, _, control_flow| {
