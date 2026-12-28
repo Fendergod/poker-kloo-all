@@ -2,10 +2,9 @@ use include_dir::{include_dir, Dir};
 use percent_encoding::percent_decode_str;
 use std::{error::Error, net::SocketAddr, thread};
 use tao::{
-    dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoop},
-    window::WindowBuilder,
+    window::{Fullscreen, WindowBuilder},
 };
 use tiny_http::{Header, Response, Server};
 use url::Url;
@@ -61,11 +60,46 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title("Poker KLOO ALL")
-        .with_inner_size(LogicalSize::new(1280.0, 800.0))
-        .with_min_inner_size(LogicalSize::new(800.0, 600.0))
+        .with_decorations(false)
+        .with_fullscreen(Some(Fullscreen::Borderless(None)))
         .build(&event_loop)?;
 
+    // The splash-screen control replaces the ineffective browser fullscreen button.
+    // Its click is handled by the native window and terminates this EXE.
     let _webview = WebViewBuilder::new()
+        .with_initialization_script(
+            r#"
+            (() => {
+              const install = () => {
+                const button = document.getElementById("sp-fs-btn");
+                if (!button || button.dataset.pkCloseApp === "1") return;
+                button.dataset.pkCloseApp = "1";
+                button.innerHTML = '<span aria-hidden="true" style="font:900 34px/1 Arial,sans-serif;color:#F5D77F;text-shadow:0 1px 3px #000">×</span>';
+                button.setAttribute("role", "button");
+                button.setAttribute("aria-label", "Закрыть приложение");
+                button.title = "Закрыть приложение";
+              };
+              new MutationObserver(install).observe(document.documentElement, {
+                childList: true, subtree: true
+              });
+              document.addEventListener("click", event => {
+                const button = event.target && event.target.closest
+                  ? event.target.closest("#sp-fs-btn") : null;
+                if (!button) return;
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+                window.ipc.postMessage("pk-close-app");
+              }, true);
+              install();
+            })();
+            "#,
+        )
+        .with_ipc_handler(|_window, request| {
+            if request.body() == "pk-close-app" {
+                std::process::exit(0);
+            }
+        })
         .with_url(&start_url)
         .build(&window)?;
 
