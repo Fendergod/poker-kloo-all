@@ -192,7 +192,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         match event {
             Event::UserEvent(()) => {
                 window.set_visible(true);
-                window.focus_window();
+                window.set_focus();
             }
             Event::WindowEvent {
                 event: WindowEvent::CloseRequested,
