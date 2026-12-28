@@ -7,7 +7,7 @@ use winit::{
     application::ApplicationHandler,
     event::WindowEvent,
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy},
-    window::{Window, WindowAttributes},
+    window::{Fullscreen, Window, WindowAttributes},
 };
 use wry::{WebContext, WebView, WebViewBuilder};
 #[cfg(target_os = "windows")]
@@ -130,17 +130,14 @@ impl ApplicationHandler<UserEvent> for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if self.window.is_some() { return; }
 
-        // Create the hidden borderless window at the primary monitor's exact
-        // physical bounds. This avoids showing a windowed-size frame while
-        // Windows applies a later fullscreen transition.
-        let monitor = event_loop.primary_monitor().expect("primary monitor unavailable");
+        // Match the proven startup sequence used by the working Poker KLOO Rust app:
+        // create the hidden window first, then enter borderless fullscreen immediately.
         let attrs: WindowAttributes = Window::default_attributes()
             .with_title("Poker KLOO ALL")
-            .with_visible(false)
-            .with_decorations(false)
-            .with_fullscreen(Some(winit::window::Fullscreen::Borderless(Some(monitor))));
+            .with_visible(false);
 
         let window = event_loop.create_window(attrs).expect("failed to create Poker KLOO window");
+        window.set_fullscreen(Some(Fullscreen::Borderless(None)));
 
         let proxy = self.proxy.clone();
         let mut builder = WebViewBuilder::new_with_web_context(
