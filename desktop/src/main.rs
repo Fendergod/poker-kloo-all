@@ -3,7 +3,7 @@ use percent_encoding::percent_decode_str;
 use std::{error::Error, net::SocketAddr, thread};
 use tao::{
     event::{Event, WindowEvent},
-    event_loop::{ControlFlow, EventLoop},
+    event_loop::{ControlFlow, EventLoopBuilder},
     window::{Fullscreen, WindowBuilder},
 };
 use tiny_http::{Header, Response, Server};
@@ -57,17 +57,25 @@ fn start_local_server() -> Result<String, Box<dyn Error + Send + Sync>> {
 
 fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let start_url = start_local_server()?;
-    let event_loop = EventLoop::new();
+    let event_loop = EventLoopBuilder::<()>::with_user_event().build();
+    let proxy = event_loop.create_proxy();
     let window = WindowBuilder::new()
+        .with_visible(false)
         .with_title("Poker KLOO ALL")
         .with_decorations(false)
         .with_fullscreen(Some(Fullscreen::Borderless(None)))
         .build(&event_loop)?;
 
-    // The splash-screen control replaces the ineffective browser fullscreen button.
-    // Its click is handled by the native window and terminates this EXE.
+    // Keep the native window hidden until the page has finished loading.
+    // This prevents the unpainted WebView surface from flashing white at startup.
+    let page_load_proxy = proxy.clone();
     let _webview = WebViewBuilder::new()
         .with_background_color((0, 0, 0, 255))
+        .with_on_page_load_handler(move |event, _url| {
+            if matches!(event, wry::PageLoadEvent::Finished) {
+                let _ = page_load_proxy.send_event(());
+            }
+        })
         .with_initialization_script_for_main_only(
             r##"
             (() => {
@@ -135,10 +143,25 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
                 event.preventDefault();
                 event.stopPropagation();
                 event.stopImmediatePropagation();
-                if (window.ipc && typeof window.ipc.postMessage === "function") {
+                if (window !== window.top) {
+                  // Online play is hosted in a same-origin iframe. Relay the
+                  // close request to the top-level WebView before using IPC.
+                  window.top.postMessage({ type: "pk-rust-close-app" }, location.origin);
+                } else if (window.ipc && typeof window.ipc.postMessage === "function") {
                   window.ipc.postMessage("pk-close-app");
                 }
               }, true);
+
+              // Only the top-level document talks to native IPC. This makes
+              // the online close button reliable even when WebView2 exposes
+              // the IPC bridge only in the main frame.
+              window.addEventListener("message", event => {
+                if (window !== window.top || event.origin !== location.origin) return;
+                if (!event.data || event.data.type !== "pk-rust-close-app") return;
+                if (window.ipc && typeof window.ipc.postMessage === "function") {
+                  window.ipc.postMessage("pk-close-app");
+                }
+              });
             })();
             "##,
             false,
@@ -153,12 +176,16 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
 
     event_loop.run(move |event, _, control_flow| {
         *control_flow = ControlFlow::Wait;
-        if let Event::WindowEvent {
-            event: WindowEvent::CloseRequested,
-            ..
-        } = event
-        {
-            *control_flow = ControlFlow::Exit;
+        match event {
+            Event::UserEvent(()) => {
+                window.set_visible(true);
+                window.focus_window();
+            }
+            Event::WindowEvent {
+                event: WindowEvent::CloseRequested,
+                ..
+            } => *control_flow = ControlFlow::Exit,
+            _ => {}
         }
     });
 }
