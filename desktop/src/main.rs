@@ -7,8 +7,7 @@ use winit::{
     application::ApplicationHandler,
     event::WindowEvent,
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy},
-    dpi::LogicalSize,
-    window::{Fullscreen, Window, WindowAttributes},
+    window::{Window, WindowAttributes},
 };
 use wry::{WebContext, WebView, WebViewBuilder};
 #[cfg(target_os = "windows")]
@@ -131,14 +130,18 @@ impl ApplicationHandler<UserEvent> for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if self.window.is_some() { return; }
 
+        // Create the hidden borderless window at the primary monitor's exact
+        // physical bounds. This avoids showing a windowed-size frame while
+        // Windows applies a later fullscreen transition.
+        let monitor = event_loop.primary_monitor().expect("primary monitor unavailable");
         let attrs: WindowAttributes = Window::default_attributes()
             .with_title("Poker KLOO ALL")
             .with_visible(false)
             .with_decorations(false)
-            .with_inner_size(LogicalSize::new(1440.0, 900.0));
+            .with_inner_size(monitor.size())
+            .with_position(monitor.position());
 
         let window = event_loop.create_window(attrs).expect("failed to create Poker KLOO window");
-        window.set_fullscreen(Some(Fullscreen::Borderless(None)));
 
         let proxy = self.proxy.clone();
         let mut builder = WebViewBuilder::new_with_web_context(
