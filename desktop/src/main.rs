@@ -68,7 +68,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     // Its click is handled by the native window and terminates this EXE.
     let _webview = WebViewBuilder::new()
         .with_initialization_script(
-            r#"
+            r##"
             (() => {
               const install = () => {
                 const button = document.getElementById("sp-fs-btn");
@@ -101,7 +101,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
                 window.ipc.postMessage("pk-close-app");
               }, true);
             })();
-            "#,
+            "##,
         )
         .with_ipc_handler(|_window, request| {
             if request.body() == "pk-close-app" {
