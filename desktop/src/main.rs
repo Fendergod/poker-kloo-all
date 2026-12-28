@@ -1,6 +1,6 @@
 use include_dir::{include_dir, Dir};
 use percent_encoding::percent_decode_str;
-use std::{error::Error, net::SocketAddr, thread};
+use std::{error::Error, net::SocketAddr, path::PathBuf, thread};
 use tao::{
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
@@ -8,7 +8,7 @@ use tao::{
 };
 use tiny_http::{Header, Response, Server};
 use url::Url;
-use wry::WebViewBuilder;
+use wry::{WebContext, WebViewBuilder};
 
 static WEB_ROOT: Dir<'_> = include_dir!("$OUT_DIR/webroot");
 
@@ -57,6 +57,12 @@ fn start_local_server() -> Result<String, Box<dyn Error + Send + Sync>> {
 
 fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let start_url = start_local_server()?;
+    let local_app_data = std::env::var_os("LOCALAPPDATA")
+        .map(PathBuf::from)
+        .ok_or("Windows LOCALAPPDATA directory is unavailable")?;
+    let webview_data_dir = local_app_data.join("PokerKlooALL").join("WebView2");
+    std::fs::create_dir_all(&webview_data_dir)?;
+    let mut web_context = WebContext::new(Some(webview_data_dir));
     let event_loop = EventLoopBuilder::<()>::with_user_event().build();
     let proxy = event_loop.create_proxy();
     let window = WindowBuilder::new()
@@ -69,7 +75,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     // Keep the native window hidden until the page has finished loading.
     // This prevents the unpainted WebView surface from flashing white at startup.
     let page_load_proxy = proxy.clone();
-    let _webview = WebViewBuilder::new()
+    let _webview = WebViewBuilder::with_web_context(&mut web_context)
         .with_background_color((0, 0, 0, 255))
         .with_on_page_load_handler(move |event, _url| {
             if matches!(event, wry::PageLoadEvent::Finished) {
@@ -84,10 +90,7 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
                 if (!host || document.getElementById("pk-rust-no-outer-frame")) return;
                 const style = document.createElement("style");
                 style.id = "pk-rust-no-outer-frame";
-                style.textContent = [
-                  "html,body,#root{margin:0!important;padding:0!important;border:0!important;outline:0!important;background:#000!important}",
-                  "#stage,#stage.land,#stage.port{border:0!important;outline:0!important;box-shadow:none!important}"
-                ].join("\\n");
+                style.textContent = "html,body,#root{margin:0!important;padding:0!important;border:0!important;outline:0!important;background:#000!important}#stage,#stage.land,#stage.port{margin:0!important;border:0!important;padding:0!important;outline:0!important;box-shadow:none!important}";
                 host.appendChild(style);
               };
 
@@ -191,6 +194,9 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         *control_flow = ControlFlow::Wait;
         match event {
             Event::UserEvent(()) => {
+                // Reassert borderless fullscreen while the window is still hidden;
+                // some Windows setups apply the initial fullscreen request only after showing.
+                window.set_fullscreen(Some(Fullscreen::Borderless(None)));
                 window.set_visible(true);
                 window.set_focus();
             }
