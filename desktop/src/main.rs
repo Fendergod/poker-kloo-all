@@ -79,7 +79,20 @@ fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         .with_initialization_script_for_main_only(
             r##"
             (() => {
+              const removeOuterFrame = () => {
+                const host = document.head || document.documentElement;
+                if (!host || document.getElementById("pk-rust-no-outer-frame")) return;
+                const style = document.createElement("style");
+                style.id = "pk-rust-no-outer-frame";
+                style.textContent = [
+                  "html,body,#root{margin:0!important;padding:0!important;border:0!important;outline:0!important;background:#000!important}",
+                  "#stage,#stage.land,#stage.port{border:0!important;outline:0!important;box-shadow:none!important}"
+                ].join("\\n");
+                host.appendChild(style);
+              };
+
               const install = () => {
+                removeOuterFrame();
                 const splash = document.getElementById("splash");
                 if (!splash) return;
 
