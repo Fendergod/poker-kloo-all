@@ -30,6 +30,16 @@
     if(event.origin!==location.origin)return;
     var data=event.data;
     if(!data||typeof data!=="object")return;
+    if(data.type==="pk-offline-switch-to-online"&&event.source===activeFrame.contentWindow){
+      var online;
+      try{online=new URL(data.nextPath,location.origin);}catch(e){return;}
+      var expectedOnlinePath=path.replace(/\\/(?:2D|3D)\\/online\\/ios\\.html$/,"/2D/online/ios.html");
+      if(online.origin!==location.origin||online.pathname!==expectedOnlinePath)return;
+      mode="2D";
+      try{localStorage.setItem("pk_online_view_mode","2D");}catch(e){}
+      activeFrame.src=versioned(runtimePath("2D")+online.search+online.hash);
+      return;
+    }
     if(data.type==="pk-online-switch-to-offline"&&event.source===activeFrame.contentWindow){
       if(mode!=="2D")return;
       var offline;
