@@ -15,7 +15,7 @@
   function runtimePath(target){
     return path.replace(/\/(?:2D|3D)\/online\//,"/"+target+"/online/").replace(/\/(mobile|tablet|ios)\.html$/,"/"+device+"-runtime.html");
   }
-  function versioned(url){var u=new URL(url,location.origin);u.searchParams.set("pk_runtime","6");return u.pathname+u.search+u.hash;}
+  function versioned(url){var u=new URL(url,location.origin);u.searchParams.set("pk_runtime","7");return u.pathname+u.search+u.hash;}
   function makeFrame(id){
     var f=document.createElement("iframe");
     f.id=id;f.title="Poker KLOO Online";
