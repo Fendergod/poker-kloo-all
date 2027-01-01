@@ -563,7 +563,7 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; font
   <div id="sp-yt" aria-hidden="true" onclick="event.stopPropagation()"></div>
   <div id="sp-mute" class="sp-btn" onclick="toggleSplashMute(event)"></div>
   <div id="sp-gear" class="sp-btn" onclick="openSettings(event)" aria-label="Настройки">
-    <img src="icons/menu-book.png" alt="">
+    <img src="icons/menu-book.png?v=20270101" alt="">
   </div>
 </div>
 <div id="modal-settings" class="modal-bg">
@@ -576,7 +576,7 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; font
     <div class="t-row"><div id="lbl-man" class="t-lbl left">РУЧНОЙ ПЕРЕХОД</div><div id="sw-step" class="t-sw" onclick="toggleStepSetting()"><div class="t-knob"></div></div><div id="lbl-auto" class="t-lbl right">АВТОПЕРЕХОД</div></div>
     <div class="t-row"><div id="lbl-snd-off" class="t-lbl left">ЗВУК КНОПОК: ВЫКЛ</div><div id="sw-snd" class="t-sw" onclick="toggleSoundSetting()"><div class="t-knob"></div></div><div id="lbl-snd-on" class="t-lbl right">ЗВУК КНОПОК: ВКЛ</div></div>
     <button class="m-btn" style="background:#E65100" onclick="openLeaders()">ТАБЛИЦА ЛИДЕРОВ</button>
-    <button id="settings-youtube" type="button" onclick="openYouTubeFromSettings(event)" aria-label="YouTube канал автора Alex Kloo"><img src="icons/youtube-author.png" alt="YouTube канал автора Alex Kloo"></button>
+    <button id="settings-youtube" type="button" onclick="openYouTubeFromSettings(event)" aria-label="YouTube канал автора Alex Kloo"><img src="icons/youtube-author.png?v=20270101" alt="YouTube канал автора Alex Kloo"></button>
   </div>
 </div>
 <div id="modal-exit" class="modal-bg">
@@ -688,7 +688,7 @@ function applySplashLayout(orient) {
 function updateSplashUI() {
   const c = getCfg(), mBtn = document.getElementById("sp-mute");
   if (!mBtn) return;
-  mBtn.innerHTML = `<img src="${c.muted ? 'icons/speaker-off.png' : 'icons/speaker-on.png'}" alt="${c.muted ? 'Звук выключен' : 'Звук включён'}">`;
+  mBtn.innerHTML = `<img src="${c.muted ? 'icons/speaker-off.png?v=20270101' : 'icons/speaker-on.png?v=20270101'}" alt="${c.muted ? 'Звук выключен' : 'Звук включён'}">`;
 }
 function toggleSplashMute(e) {
   e.stopPropagation();
@@ -787,7 +787,7 @@ function buildUI() {
   if (c.orient === "landscape") {
     const left = document.createElement("div"); left.id = "land-left";
     left.style.gridTemplateRows = "12fr 10fr " + Array(21).fill("minmax(0,10fr)").join(" "); renderLeftLabels(left, false);
-    left.innerHTML = `<div id="land-top-icons"><img src="icons/btn_dice1.png" onclick="resetGame()"><img src="icons/btn_dice3.png" onclick="toggleRules()"><img src="icons/btn_power.png" onclick="openExitMenu()"></div>`; renderLeftLabels(left, false);
+    left.innerHTML = `<div id="land-top-icons"><img src="icons/btn_dice1.png?v=20270101" onclick="resetGame()"><img src="icons/btn_dice3.png?v=20270101" onclick="toggleRules()"><img src="icons/btn_power.png?v=20270101" onclick="openExitMenu()"></div>`; renderLeftLabels(left, false);
     const pCols = [2, 6, 10, 14];
     [5,9,13].forEach(sc => { const s = document.createElement("div"); s.className = "sep-col"; s.style.gridColumn = sc; left.appendChild(s); });
     for (let p = 0; p < 4; p++) {
@@ -814,11 +814,11 @@ function buildUI() {
      ["1",()=>inputChar("1")],["2",()=>inputChar("2")],["3",()=>inputChar("3")],["minus",()=>inputChar("-")],["0",()=>inputChar("0")],["bksp",backspace],
      ["sound",toggleSoundQuick],["up",()=>moveSel(-1,0)],["theme",toggleThemeQuick],["left",()=>moveSel(0,-1)],["down",()=>moveSel(1,0)],["right",()=>moveSel(0,1)]
     ].forEach(([k, fn]) => { const b = document.createElement("div"); b.className = "vkey"; b.dataset.kind = k; b.innerHTML = svgIcon(k); b.onclick = fn; pad.appendChild(b); });
-    const rulesImg = document.createElement("img"); rulesImg.id = "land-rules"; rulesImg.src = "icons/rules.png"; rulesImg.onclick = toggleRules;
+    const rulesImg = document.createElement("img"); rulesImg.id = "land-rules"; rulesImg.src = "icons/rules.png?v=20270101"; rulesImg.onclick = toggleRules;
     right.appendChild(pad);  st.appendChild(left); st.appendChild(right);
   } else {
     const pg = document.createElement("div"); pg.id = "port-grid"; pg.style.gridTemplateRows = "13fr 9fr " + Array(21).fill("minmax(0,10fr)").join(" "); renderLeftLabels(pg, true);
-    pg.innerHTML = `<div id="port-top-left"><img id="port-kbd-btn" src="icons/port_kbd.png" onclick="togglePortKbd()" ondblclick="togglePortKbdLock()"><img id="port-rnd-btn" src="icons/port_round${portRound+1}.png" onclick="cyclePortRound()"><img src="icons/btn_dice3.png" onclick="toggleRules()"></div><div id="port-top-right"><img src="icons/port_reset1.png" onclick="resetGame()"><img src="icons/port_exit1.png" onclick="openExitMenu()"></div>`; renderLeftLabels(pg, true);
+    pg.innerHTML = `<div id="port-top-left"><img id="port-kbd-btn" src="icons/port_kbd.png?v=20270101" onclick="togglePortKbd()" ondblclick="togglePortKbdLock()"><img id="port-rnd-btn" src="icons/port_round${portRound+1}.png?v=20270101" onclick="cyclePortRound()"><img src="icons/btn_dice3.png?v=20270101" onclick="toggleRules()"></div><div id="port-top-right"><img src="icons/port_reset1.png?v=20270101" onclick="resetGame()"><img src="icons/port_exit1.png?v=20270101" onclick="openExitMenu()"></div>`; renderLeftLabels(pg, true);
     for (let p = 0; p < 4; p++) { const inp = document.createElement("input"); inp.className = "p-name"; inp.id = `pname-${p}`; inp.value = players[p]; if (viewOnly) inp.disabled = true; inp.maxLength = 18; inp.style.gridColumn = p+2; inp.style.gridRow = "2"; inp.oninput = () => { players[p] = inp.value; adjustPlayerFont(inp); saveAuto(); }; pg.appendChild(inp); }
     ROWS_MAP.forEach(([rt, kind], idx) => {
       const gr = idx + 3;
@@ -833,7 +833,7 @@ function buildUI() {
     [["minus",()=>inputChar("-")],["1",()=>inputChar("1")],["2",()=>inputChar("2")],["3",()=>inputChar("3")],["4",()=>inputChar("4")],["5",()=>inputChar("5")],["theme",toggleThemeQuick],
      ["bksp",backspace],["6",()=>inputChar("6")],["7",()=>inputChar("7")],["8",()=>inputChar("8")],["9",()=>inputChar("9")],["0",()=>inputChar("0")],["sound",toggleSoundQuick]
     ].forEach(([k, fn]) => { const b = document.createElement("div"); b.className = "vkey"; b.dataset.kind = k; b.innerHTML = svgIcon(k); b.onclick = fn; kbd.appendChild(b); });
-    const rOv = document.createElement("div"); rOv.id = "port-rules-overlay"; rOv.innerHTML = `<img src="icons/rules_port.png"><button id="port-rules-close" onclick="toggleRules()">✕</button>`;
+    const rOv = document.createElement("div"); rOv.id = "port-rules-overlay"; rOv.innerHTML = `<img src="icons/rules_port.png?v=20270101"><button id="port-rules-close" onclick="toggleRules()">✕</button>`;
     if (portKbdVis && !portKbdLock) kbd.style.display = "grid"; st.appendChild(pg); st.appendChild(kbd); 
   }
   refreshAll(); fitStage();
@@ -883,7 +883,7 @@ function selectCell(r, c) { if (!viewOnly) { replaceOnType = true; selR = r; sel
 function onPortCellClick(r, p) { selectCell(r, p*3+portRound); if (!portKbdVis && !portKbdLock) { portKbdVis = true; const k = document.getElementById("port-kbd-overlay"); if (k) { k.style.display="grid"; fitStage(); } } }
 function togglePortKbd() { if (viewOnly) return; if (portKbdLock) { portKbdLock = false; document.getElementById("port-kbd-btn")?.classList.remove("locked"); } portKbdVis = !portKbdVis; const k = document.getElementById("port-kbd-overlay"); if (k) { k.style.display = portKbdVis?"grid":"none"; if (portKbdVis) fitStage(); } }
 function togglePortKbdLock() { if (viewOnly) return; portKbdLock = !portKbdLock; const btn = document.getElementById("port-kbd-btn"), k = document.getElementById("port-kbd-overlay"); if (portKbdLock) { portKbdVis = false; if (k) k.style.display="none"; btn?.classList.add("locked"); } else btn?.classList.remove("locked"); }
-function cyclePortRound() { portRound = (portRound+1)%3; selR = -1; selC = -1; document.getElementById("port-rnd-btn").src = `icons/port_round${portRound+1}.png`; document.getElementById("port-rnd-lbl").textContent = `ИТОГИ РАУНДА №${portRound+1}`; refreshAll(); }
+function cyclePortRound() { portRound = (portRound+1)%3; selR = -1; selC = -1; document.getElementById("port-rnd-btn").src = `icons/port_round${portRound+1}.png?v=20270101`; document.getElementById("port-rnd-lbl").textContent = `ИТОГИ РАУНДА №${portRound+1}`; refreshAll(); }
 function cycleStreet(r, c) { if (viewOnly || (r!==11 && r!==12)) return; const seq = r===11?["15","30"]:["20","40"], cur = grid[r][c].trim(), nxt = seq.includes(cur)?seq[(seq.indexOf(cur)+1)%2]:seq[0]; grid[r][c] = nxt; selR = -1; selC = -1; playKeySound(nxt==="30"||nxt==="40"); refreshAll(); }
 function inputChar(ch) {
   if (viewOnly) return;
@@ -942,7 +942,7 @@ function buildUI() {
   if (c.orient === "landscape") {
     const left = document.createElement("div"); left.id = "land-left";
     left.style.gridTemplateRows = "12fr 10fr " + Array(21).fill("minmax(0,10fr)").join(" "); renderLeftLabels(left, false);
-    left.innerHTML = `<div id="land-top-icons"><img src="icons/btn_dice1.png" onclick="resetGame()"><img src="icons/btn_dice3.png" onclick="toggleRules()"><img src="icons/btn_power.png" onclick="openExitMenu()"></div>`; renderLeftLabels(left, false);
+    left.innerHTML = `<div id="land-top-icons"><img src="icons/btn_dice1.png?v=20270101" onclick="resetGame()"><img src="icons/btn_dice3.png?v=20270101" onclick="toggleRules()"><img src="icons/btn_power.png?v=20270101" onclick="openExitMenu()"></div>`; renderLeftLabels(left, false);
     const pCols = [2, 6, 10, 14];
     [5,9,13].forEach(sc => { const s = document.createElement("div"); s.className = "sep-col"; s.style.gridColumn = sc; left.appendChild(s); });
     for (let p = 0; p < 4; p++) {
@@ -969,11 +969,11 @@ function buildUI() {
      ["1",()=>inputChar("1")],["2",()=>inputChar("2")],["3",()=>inputChar("3")],["minus",()=>inputChar("-")],["0",()=>inputChar("0")],["bksp",backspace],
      ["sound",toggleSoundQuick],["up",()=>moveSel(-1,0)],["theme",toggleThemeQuick],["left",()=>moveSel(0,-1)],["down",()=>moveSel(1,0)],["right",()=>moveSel(0,1)]
     ].forEach(([k, fn]) => { const b = document.createElement("div"); b.className = "vkey"; b.dataset.kind = k; b.innerHTML = svgIcon(k); b.onclick = fn; pad.appendChild(b); });
-    const rulesImg = document.createElement("img"); rulesImg.id = "land-rules"; rulesImg.src = "icons/rules.png"; rulesImg.onclick = toggleRules;
+    const rulesImg = document.createElement("img"); rulesImg.id = "land-rules"; rulesImg.src = "icons/rules.png?v=20270101"; rulesImg.onclick = toggleRules;
     right.appendChild(pad);  st.appendChild(left); st.appendChild(right);
   } else {
     const pg = document.createElement("div"); pg.id = "port-grid"; pg.style.gridTemplateRows = "13fr 9fr " + Array(21).fill("minmax(0,10fr)").join(" "); renderLeftLabels(pg, true);
-    pg.innerHTML = `<div id="port-top-left"><img id="port-kbd-btn" src="icons/port_kbd.png" onclick="togglePortKbd()" ondblclick="togglePortKbdLock()"><img id="port-rnd-btn" src="icons/port_round${portRound+1}.png" onclick="cyclePortRound()"><img src="icons/btn_dice3.png" onclick="toggleRules()"></div><div id="port-top-right"><img src="icons/port_reset1.png" onclick="resetGame()"><img src="icons/port_exit1.png" onclick="openExitMenu()"></div>`; renderLeftLabels(pg, true);
+    pg.innerHTML = `<div id="port-top-left"><img id="port-kbd-btn" src="icons/port_kbd.png?v=20270101" onclick="togglePortKbd()" ondblclick="togglePortKbdLock()"><img id="port-rnd-btn" src="icons/port_round${portRound+1}.png?v=20270101" onclick="cyclePortRound()"><img src="icons/btn_dice3.png?v=20270101" onclick="toggleRules()"></div><div id="port-top-right"><img src="icons/port_reset1.png?v=20270101" onclick="resetGame()"><img src="icons/port_exit1.png?v=20270101" onclick="openExitMenu()"></div>`; renderLeftLabels(pg, true);
     for (let p = 0; p < 4; p++) { const inp = document.createElement("input"); inp.className = "p-name"; inp.id = `pname-${p}`; inp.value = players[p]; if (viewOnly) inp.disabled = true; inp.maxLength = 18; inp.style.gridColumn = p+2; inp.style.gridRow = "2"; inp.oninput = () => { players[p] = inp.value; adjustPlayerFont(inp); saveAuto(); }; pg.appendChild(inp); }
     ROWS_MAP.forEach(([rt, kind], idx) => {
       const gr = idx + 3;
@@ -988,7 +988,7 @@ function buildUI() {
     [["minus",()=>inputChar("-")],["1",()=>inputChar("1")],["2",()=>inputChar("2")],["3",()=>inputChar("3")],["4",()=>inputChar("4")],["5",()=>inputChar("5")],["theme",toggleThemeQuick],
      ["bksp",backspace],["6",()=>inputChar("6")],["7",()=>inputChar("7")],["8",()=>inputChar("8")],["9",()=>inputChar("9")],["0",()=>inputChar("0")],["sound",toggleSoundQuick]
     ].forEach(([k, fn]) => { const b = document.createElement("div"); b.className = "vkey"; b.dataset.kind = k; b.innerHTML = svgIcon(k); b.onclick = fn; kbd.appendChild(b); });
-    const rOv = document.createElement("div"); rOv.id = "port-rules-overlay"; rOv.innerHTML = `<img src="icons/rules_port.png"><button id="port-rules-close" onclick="toggleRules()">✕</button>`;
+    const rOv = document.createElement("div"); rOv.id = "port-rules-overlay"; rOv.innerHTML = `<img src="icons/rules_port.png?v=20270101"><button id="port-rules-close" onclick="toggleRules()">✕</button>`;
     if (portKbdVis && !portKbdLock) kbd.style.display = "grid"; st.appendChild(pg); st.appendChild(kbd); 
   }
   refreshAll(); fitStage();
@@ -1038,7 +1038,7 @@ function selectCell(r, c) { if (!viewOnly) { replaceOnType = true; selR = r; sel
 function onPortCellClick(r, p) { selectCell(r, p*3+portRound); if (!portKbdVis && !portKbdLock) { portKbdVis = true; const k = document.getElementById("port-kbd-overlay"); if (k) { k.style.display="grid"; fitStage(); } } }
 function togglePortKbd() { if (viewOnly) return; if (portKbdLock) { portKbdLock = false; document.getElementById("port-kbd-btn")?.classList.remove("locked"); } portKbdVis = !portKbdVis; const k = document.getElementById("port-kbd-overlay"); if (k) { k.style.display = portKbdVis?"grid":"none"; if (portKbdVis) fitStage(); } }
 function togglePortKbdLock() { if (viewOnly) return; portKbdLock = !portKbdLock; const btn = document.getElementById("port-kbd-btn"), k = document.getElementById("port-kbd-overlay"); if (portKbdLock) { portKbdVis = false; if (k) k.style.display="none"; btn?.classList.add("locked"); } else btn?.classList.remove("locked"); }
-function cyclePortRound() { portRound = (portRound+1)%3; selR = -1; selC = -1; document.getElementById("port-rnd-btn").src = `icons/port_round${portRound+1}.png`; document.getElementById("port-rnd-lbl").textContent = `ИТОГИ РАУНДА №${portRound+1}`; refreshAll(); }
+function cyclePortRound() { portRound = (portRound+1)%3; selR = -1; selC = -1; document.getElementById("port-rnd-btn").src = `icons/port_round${portRound+1}.png?v=20270101`; document.getElementById("port-rnd-lbl").textContent = `ИТОГИ РАУНДА №${portRound+1}`; refreshAll(); }
 function cycleStreet(r, c) { if (viewOnly || (r!==11 && r!==12)) return; const seq = r===11?["15","30"]:["20","40"], cur = grid[r][c].trim(), nxt = seq.includes(cur)?seq[(seq.indexOf(cur)+1)%2]:seq[0]; grid[r][c] = nxt; selR = -1; selC = -1; playKeySound(nxt==="30"||nxt==="40"); refreshAll(); }
 function inputChar(ch) {
   if (viewOnly) return; if (selR<0||selC<0) { selR=0; selC=getCfg().orient==="portrait"?portRound:0; }
@@ -1159,7 +1159,7 @@ async function closeCongrats() {
     if(typeof window.restartKlooGameAfterCongrats==="function")await window.restartKlooGameAfterCongrats();
     else if(typeof resetGame==="function")await resetGame();
     portRound=0;
-    const rb=document.getElementById("port-rnd-btn");if(rb)rb.src="icons/port_round1.png";
+    const rb=document.getElementById("port-rnd-btn");if(rb)rb.src="icons/port_round1.png?v=20270101";
     const rl=document.getElementById("port-rnd-lbl");if(rl)rl.textContent="ИТОГИ РАУНДА №1";
     if(typeof refreshAll==="function")refreshAll();
   }catch(err){alert(err&&err.message?err.message:"Не удалось начать новую партию.");}
@@ -1702,7 +1702,7 @@ html, body, #splash, #root, #stage { width: 100vw !important; height: 100dvh !im
   });
 })();
 </script>
-<script>(function(){const _sc=window.selectCell;if(typeof _sc==="function"){window.selectCell=function(r,c){_sc.apply(this,arguments);if(typeof selR!=="undefined"&&selR>=0&&!document.getElementById("stage")?.classList.contains("port")){window.landKbdOpen=true;const lp=document.getElementById("land-pad"),od=document.getElementById("onl-dice-dock");if(lp){lp.style.setProperty("display","grid","important");const sb=lp.querySelector('.vkey[data-kind="sound"]');if(sb){sb.dataset.kbdControl="1";sb.innerHTML=`<img src="icons/port_kbd.png" style="max-width:86%;max-height:86%;object-fit:contain;pointer-events:none;">`;}}if(od)od.style.setProperty("display","none","important");}};}const _dbl=window.onCellDblClick;if(typeof _dbl==="function"){window.onCellDblClick=function(r,c){if(typeof grid!=="undefined"&&grid[r]&&grid[r][c]!==undefined){const b=grid[r][c];_dbl.apply(this,arguments);if(grid[r][c]!==b&&typeof sanitizeCell==="function")sanitizeCell(r,c);}else{_dbl.apply(this,arguments);}};}})();</script>
+<script>(function(){const _sc=window.selectCell;if(typeof _sc==="function"){window.selectCell=function(r,c){_sc.apply(this,arguments);if(typeof selR!=="undefined"&&selR>=0&&!document.getElementById("stage")?.classList.contains("port")){window.landKbdOpen=true;const lp=document.getElementById("land-pad"),od=document.getElementById("onl-dice-dock");if(lp){lp.style.setProperty("display","grid","important");const sb=lp.querySelector('.vkey[data-kind="sound"]');if(sb){sb.dataset.kbdControl="1";sb.innerHTML=`<img src="icons/port_kbd.png?v=20270101" style="max-width:86%;max-height:86%;object-fit:contain;pointer-events:none;">`;}}if(od)od.style.setProperty("display","none","important");}};}const _dbl=window.onCellDblClick;if(typeof _dbl==="function"){window.onCellDblClick=function(r,c){if(typeof grid!=="undefined"&&grid[r]&&grid[r][c]!==undefined){const b=grid[r][c];_dbl.apply(this,arguments);if(grid[r][c]!==b&&typeof sanitizeCell==="function")sanitizeCell(r,c);}else{_dbl.apply(this,arguments);}};}})();</script>
 <script src="online_engine.js?v=160"></script>
 
 <style id="v158-main-menu-icons-fix">
