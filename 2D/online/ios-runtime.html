@@ -2220,14 +2220,6 @@ html, body {
       pg.style.setProperty('grid-template-rows', '1.35fr 1.1fr repeat(17, minmax(0, 1fr)) 0.82fr 0.82fr 0.9fr 0.95fr', 'important');
     }
 
-    // Уменьшаем именно строку имён игроков на 5px; освободившиеся 5px добавляем верхней строке.
-    const tracks = getComputedStyle(pg).gridTemplateRows.split(' ').map(v => parseFloat(v));
-    if (tracks.length >= 2 && tracks.every(Number.isFinite)) {
-      tracks[0] += 5;
-      tracks[1] = Math.max(0, tracks[1] - 5);
-      pg.style.setProperty('grid-template-rows', tracks.map(v => `${v}px`).join(' '), 'important');
-    }
-
     // Увеличиваем шрифт названий игр в Школе (ЕДИНИЦЫ–ШЕСТЕРКИ) и от ПАРА до ШАНС
     pg.querySelectorAll('div, span').forEach(el => {
       if (el.children.length === 0 && targetNames.has(el.textContent.trim())) {
