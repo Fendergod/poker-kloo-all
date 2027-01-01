@@ -2207,7 +2207,7 @@ html, body {
     const h = pg.clientHeight;
     if (!h) return "1.1fr";
     const originalPx = h * 1.1 / totalFr;
-    const targetPx = Math.max(0, originalPx - 8);
+    const targetPx = Math.max(0, originalPx - 11);
     const nextFr = targetPx * (totalFr - 1.1) / Math.max(1, h - targetPx);
     return nextFr.toFixed(6) + "fr";
   }
