@@ -2843,5 +2843,18 @@ html:not(.ios-standalone) #splash-hint {
   }
 }
 </style>
+
+<style id="offline-player-name-white-size-fix">
+@media (orientation: portrait) {
+  #stage.port #port-grid input.p-name,
+  #stage.port.dark #port-grid input.p-name {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: clamp(12.5px, 3.85vw, 17px) !important;
+    font-weight: bold !important;
+    line-height: 1.1 !important;
+  }
+}
+</style>
 </body>
 </html>
