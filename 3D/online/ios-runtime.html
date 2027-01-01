@@ -2339,6 +2339,8 @@ html, body {
     setTimeout(applyPortGridAndFonts, 400);
   });
   window.addEventListener('click', () => setTimeout(applyPortGridAndFonts, 20), true);
+  window.addEventListener('resize', () => setTimeout(applyPortGridAndFonts, 160));
+  window.addEventListener('orientationchange', () => setTimeout(applyPortGridAndFonts, 160));
 })();
 </script>
 
