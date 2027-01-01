@@ -2500,7 +2500,14 @@ html:not(.ios-standalone) #splash-hint {
 </style>
 <script id="ios-v41-clean-rotate">
 (function() {
-  const isStandalone = (window.navigator.standalone === true) || window.matchMedia("(display-mode: standalone)").matches;
+  let isStandalone = (window.navigator.standalone === true) || window.matchMedia("(display-mode: standalone)").matches;
+  // Online game runs inside a same-origin iframe; detect standalone mode on its parent page too.
+  try {
+    if (window.parent && window.parent !== window) {
+      isStandalone = isStandalone || window.parent.navigator.standalone === true ||
+        window.parent.matchMedia("(display-mode: standalone)").matches;
+    }
+  } catch (e) {}
   if (isStandalone) document.documentElement.classList.add("ios-standalone");
 
   let lockedSchoolFs = null;
@@ -2689,6 +2696,14 @@ html:not(.ios-standalone) #splash-hint {
   height: auto !important;
   align-self: stretch !important;
   box-sizing: border-box !important;
+}
+</style>
+
+<style id="standalone-left-buttons-nudge">
+@media (orientation: portrait) {
+  html.ios-standalone #port-top-left {
+    transform: translateY(-2px) !important;
+  }
 }
 </style>
 </body>
