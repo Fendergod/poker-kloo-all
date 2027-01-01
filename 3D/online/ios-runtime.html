@@ -945,7 +945,7 @@ function buildUI() {
      ["bksp",backspace],["6",()=>inputChar("6")],["7",()=>inputChar("7")],["8",()=>inputChar("8")],["9",()=>inputChar("9")],["0",()=>inputChar("0")],["sound",toggleSoundQuick]
     ].forEach(([k, fn]) => { const b = document.createElement("div"); b.className = "vkey"; b.dataset.kind = k; b.innerHTML = svgIcon(k); b.onclick = fn; kbd.appendChild(b); });
     const rOv = document.createElement("div"); rOv.id = "port-rules-overlay"; rOv.innerHTML = `<img src="icons/rules_port.png?v=20270101"><button id="port-rules-close" onclick="toggleRules()">✕</button>`;
-    if (portKbdVis && !portKbdLock) kbd.style.display = "grid"; st.appendChild(pg); st.appendChild(kbd); 
+    if (portKbdVis && !portKbdLock) kbd.style.display = "grid"; st.appendChild(pg); st.appendChild(kbd); const portUnit = pg.clientHeight / 353; pg.style.gridTemplateRows = [96 * portUnit + 5, 47 * portUnit - 5, ...Array(21).fill(10 * portUnit)].map(v => `${v}px`).join(" "); 
   }
   refreshAll(); fitStage();
 }
@@ -2749,7 +2749,7 @@ html:not(.ios-standalone) #splash-hint {
    and use all available height while keeping exactly 3px at the bottom. */
 #port-top-left {
   box-sizing: border-box !important;
-  padding: 4px 3px 3px !important;
+  padding: 9px 3px 3px !important;
   align-items: stretch !important;
 }
 #port-top-left img {
