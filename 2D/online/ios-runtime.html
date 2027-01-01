@@ -2635,6 +2635,11 @@ html:not(.ios-standalone) #splash-hint {
 })();
 </script>
 <style id="ios-left-three-buttons-max-height">
+/* Shorten the player-name row so the upper-right controls line up with the left controls. */
+#port-grid {
+  grid-template-rows: 13fr 3fr repeat(21, 10fr) !important;
+}
+
 /* iPhone portrait: align the three left controls with the long controls above,
    and use all available height while keeping exactly 3px at the bottom. */
 #port-top-left {
