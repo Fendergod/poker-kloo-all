@@ -2292,6 +2292,15 @@ html, body {
     "ПАРА","2 ПАРЫ","СЕТ","КАРЕ","ФУЛ ХАУС","СТРИТ-М","СТРИТ-Б","ПОКЕР","СУММА","ШАНС"
   ]);
 
+  function reducedNameRowTrack(pg, totalFr) {
+    const h = pg.clientHeight;
+    if (!h) return "1.1fr";
+    const originalPx = h * 1.1 / totalFr;
+    const targetPx = Math.max(0, originalPx - 11);
+    const nextFr = targetPx * (totalFr - 1.1) / Math.max(1, h - targetPx);
+    return nextFr.toFixed(6) + "fr";
+  }
+
   function applyPortGridAndFonts() {
     const pg = document.getElementById('port-grid');
     if (!pg) return;
@@ -2303,13 +2312,13 @@ html, body {
     });
 
     if (kbdVisible) {
-      pg.style.setProperty('grid-template-rows', '1.35fr 1.1fr repeat(23, minmax(0, 1fr))', 'important');
+      const rows = '1.35fr ' + reducedNameRowTrack(pg, 25.45) + ' repeat(23, minmax(0, 1fr))';
+      if (pg.style.getPropertyValue('grid-template-rows') !== rows) pg.style.setProperty('grid-template-rows', rows, 'important');
     } else {
-      // Все 17 строк игр (ЕДИНИЦЫ..ШАНС включая ШКОЛУ) получают абсолютно одинаковую эталонную высоту 1fr
-      pg.style.setProperty('grid-template-rows', '1.35fr 1.1fr repeat(17, minmax(0, 1fr)) 0.82fr 0.82fr 0.9fr 0.95fr', 'important');
+      const rows = '1.35fr ' + reducedNameRowTrack(pg, 22.94) + ' repeat(17, minmax(0, 1fr)) 0.82fr 0.82fr 0.9fr 0.95fr';
+      if (pg.style.getPropertyValue('grid-template-rows') !== rows) pg.style.setProperty('grid-template-rows', rows, 'important');
     }
 
-    // Увеличиваем шрифт названий игр в Школе (ЕДИНИЦЫ–ШЕСТЕРКИ) и от ПАРА до ШАНС
     pg.querySelectorAll('div, span').forEach(el => {
       if (el.children.length === 0 && targetNames.has(el.textContent.trim())) {
         el.style.setProperty('font-size', 'clamp(15px, 2.55vh, 22px)', 'important');
@@ -2327,6 +2336,8 @@ html, body {
     setTimeout(applyPortGridAndFonts, 400);
   });
   window.addEventListener('click', () => setTimeout(applyPortGridAndFonts, 20), true);
+  window.addEventListener('resize', () => setTimeout(applyPortGridAndFonts, 160));
+  window.addEventListener('orientationchange', () => setTimeout(applyPortGridAndFonts, 160));
 })();
 </script>
 
