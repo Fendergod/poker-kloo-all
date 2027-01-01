@@ -20,7 +20,7 @@
   var isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
   var minSide = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight);
-  var versions = mode === "2D" ? {tablet:"149", ios:"148", mobile:"148"} : {tablet:"165", ios:"158", mobile:"160"};
+  var versions = mode === "2D" ? {tablet:"150", ios:"149", mobile:"149"} : {tablet:"165", ios:"158", mobile:"160"};
   var page = "tablet.html?v=" + versions.tablet;
   if (isIPhone) page = "ios.html?v=" + versions.ios;
   else if (isTouch && !isIPad && minSide < 600) page = "mobile.html?v=" + versions.mobile;
