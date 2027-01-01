@@ -2723,5 +2723,26 @@ html:not(.ios-standalone) #splash-hint {
   }
 }
 </style>
+
+<style id="online-standalone-player-yellow-override">
+@media (orientation: portrait) {
+  #stage.port #port-grid input.p-name,
+  #stage.port #port-grid input.p-name:disabled,
+  #stage.port.dark #port-grid input.p-name,
+  #stage.port.dark #port-grid input.p-name:disabled {
+    border: 1.5px solid #FFEA00 !important;
+    border-left: 1.5px solid #FFEA00 !important;
+    border-right: 1.5px solid #FFEA00 !important;
+    border-top: 1.5px solid #FFEA00 !important;
+    border-bottom: 1.5px solid #FFEA00 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  #stage.port #port-grid input#pname-0,
+  #stage.port #port-grid input#pname-0:disabled {
+    border-left: 2px solid #FFEA00 !important;
+  }
+}
+</style>
 </body>
 </html>
