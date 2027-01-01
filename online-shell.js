@@ -34,7 +34,7 @@
       if(mode!=="2D")return;
       var offline;
       try{offline=new URL(data.nextPath,location.origin);}catch(e){return;}
-      var expectedOfflinePath=path.replace(/\\/(?:2D|3D)\\/online\\/ios\\.html$/,"/2D/offline/ios.html");
+      var expectedOfflinePath=path.replace(/\/(?:2D|3D)\/online\/ios\.html$/,"/2D/offline/ios.html");
       if(offline.origin!==location.origin||offline.pathname!==expectedOfflinePath)return;
       activeFrame.src=offline.pathname+offline.search+offline.hash;
       return;
