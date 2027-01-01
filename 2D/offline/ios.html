@@ -807,7 +807,14 @@ async function switchAppMode(e){
     if(!response.ok)throw new Error('network');
     const row=e?.currentTarget || document.getElementById('app-mode-toggle');
     if(row){row.classList.remove('is-offline');row.classList.add('is-online');const labels=row.querySelectorAll('.mode-side');labels[0]?.classList.remove('active');labels[1]?.classList.add('active');row.setAttribute('aria-pressed','true');}
-    setTimeout(()=>{top.location.href='../online/ios.html?from=offline';},180);
+    setTimeout(()=>{
+      const nextPath=location.origin+location.pathname.replace("/offline/","/online/")+"?from=offline";
+      if(window.parent&&window.parent!==window){
+        window.parent.postMessage({type:"pk-offline-switch-to-online",nextPath},location.origin);
+      }else{
+        location.href=nextPath;
+      }
+    },180);
   }catch(err){alert('ВКЛЮЧИ ИНТЕРНЕТ');}
 }
 function openYouTubeFromSettings(e){if(e)e.stopPropagation();const u='https://youtube.com/@AlexKloo/playlists';if(window.Android&&Android.openUrl){Android.openUrl(u);}else{window.open(u,'_blank','noopener');}}
