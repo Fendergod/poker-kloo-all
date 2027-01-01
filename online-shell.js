@@ -33,7 +33,7 @@
     if(data.type==="pk-offline-switch-to-online"&&event.source===activeFrame.contentWindow){
       var online;
       try{online=new URL(data.nextPath,location.origin);}catch(e){return;}
-      var expectedOnlinePath=path.replace(/\\/(?:2D|3D)\\/online\\/ios\\.html$/,"/2D/online/ios.html");
+      var expectedOnlinePath=path.replace(/\/(?:2D|3D)\/online\/ios\.html$/,"/2D/online/ios.html");
       if(online.origin!==location.origin||online.pathname!==expectedOnlinePath)return;
       mode="2D";
       try{localStorage.setItem("pk_online_view_mode","2D");}catch(e){}
