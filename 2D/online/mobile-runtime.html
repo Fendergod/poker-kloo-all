@@ -2228,23 +2228,15 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   border-right: none !important;
 }
 </style>
+<style id="phone-player-name-yellow-frame">
+/* Жёлтая рамка только вокруг полей имён игроков в светлой теме */
+#stage.port:not(.dark) #port-grid input.p-name,
+#stage.port:not(.dark) #port-grid input.p-name:disabled,
+#stage.port:not(.dark) #port-grid input.p-name[readonly] {
+  border: 1px solid #FFD54F !important;
+  border-color: #FFD54F !important;
+  box-shadow: inset 0 0 0 1px #FFD54F !important;
+}
+</style>
 </body>
 </html>
-
-/* Fix: жёлтые рамки и разделительные линии в телефонной онлайн-таблице (светлая тема) */
-#stage.port:not(.dark) #port-grid .calc,
-#stage.port:not(.dark) #port-grid .lbl-bonus,
-#stage.port:not(.dark) #port-grid .lbl-pen,
-#stage.port:not(.dark) #port-grid .lbl-tot,
-#stage.port:not(.dark) #port-grid .lbl-school,
-#stage.port:not(.dark) #port-grid .calc.school {
-  border-color: #FFD54F !important;
-}
-#stage.port:not(.dark) #port-top-left { border-right: none !important; }
-
-
-/* Yellow frame around player names in online phone table */
-#stage.port:not(.dark) #port-grid .p-name,
-#stage.port:not(.dark) #port-grid .p-name:disabled {
-  border: 1px solid #FFD54F !important;
-}
