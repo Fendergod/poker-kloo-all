@@ -2376,29 +2376,18 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   top: 3px !important;
   transform: translateY(3px) !important;
 }
-#stage.port:not(.dark) #port-top-left,
-#stage.port:not(.dark) #port-top-right,
-#stage.port:not(.dark) #port-grid #pname-0 {
-  border-left: none !important;
+#stage.port:not(.dark) #port-top-left {
   border-right: none !important;
-  box-shadow: none !important;
 }
 </style>
 <style id="phone-player-name-yellow-frame">
-/* Светлая тема телефона: как в онлайне — жёлтая рамка 1 px только вокруг имён; убрать вертикальную линию справа от верхнего левого блока. */
-#stage.port.light #port-grid input.p-name {
+/* Жёлтая рамка только вокруг полей имён игроков в светлой теме */
+#stage.port:not(.dark) #port-grid input.p-name,
+#stage.port:not(.dark) #port-grid input.p-name:disabled,
+#stage.port:not(.dark) #port-grid input.p-name[readonly] {
   border: 1px solid #FFD54F !important;
   border-color: #FFD54F !important;
   box-shadow: none !important;
-}
-#stage.port.light #port-top-left {
-  border-right: 0 !important;
-  border-inline-end: 0 !important;
-  box-shadow: none !important;
-}
-/* Левая сторона первой ячейки имени тоже должна быть жёлтой. */
-#stage.port:not(.dark) #port-grid input.p-name#pname-0 {
-  border-left: 1px solid #FFD54F !important;
 }
 </style>
 
@@ -2410,6 +2399,9 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 #stage.port #port-grid input.p-name {
   border-width: 1px !important;
   box-shadow: none !important;
+}
+#stage.port:not(.dark) #port-grid input.p-name#pname-0 {
+  border-left: 1px solid #FFD54F !important;
 }
 </style>
 
@@ -2431,4 +2423,3 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 </style>
 </body>
 </html>
-
