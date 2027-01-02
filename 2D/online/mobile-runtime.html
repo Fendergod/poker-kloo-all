@@ -133,8 +133,8 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; font
 #port-top-left { border-right: 1px solid #FFFFFF !important; }
 #land-bg { transform: translateY(-4px) scaleY(1.01) !important; transform-origin: bottom center !important; }
 #port-bg { transform: translateY(-5px) scaleY(1.012) !important; transform-origin: bottom center !important; }
-#stage.dark .cell.zero { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #000000 !important; box-shadow: inset 0 0 0 1px #000000 !important; }
-#stage.dark .calc.school { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #000000 !important; box-shadow: inset 0 0 0 1px #000000 !important; }
+#stage.dark .cell.zero { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #000000 !important; box-shadow: none !important; }
+#stage.dark .calc.school { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #000000 !important; box-shadow: none !important; }
 
 
 #port-top-left { border-right: 2px solid #FFFFFF !important; }
@@ -277,11 +277,11 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; font
 
 
 /* 1. Одинаковая толщина всех линий (2px) в светлой и тёмной темах */
-#stage.light .cell { border: 1px solid #37474F !important; box-shadow: inset 0 0 0 1px #37474F !important; }
-#stage.dark .cell { border: 1px solid #FFFFFF !important; box-shadow: inset 0 0 0 1px #FFFFFF !important; }
-#stage.dark .cell.zero { border: 1px solid #000000 !important; box-shadow: inset 0 0 0 1px #000000 !important; }
-.calc { border: 1px solid #FFFFFF !important; box-shadow: inset 0 0 0 1px #FFFFFF !important; font-weight: normal !important; }
-#stage.dark .calc.school { border: 1px solid #000000 !important; box-shadow: inset 0 0 0 1px #000000 !important; }
+#stage.light .cell { border: 1px solid #37474F !important; box-shadow: none !important; }
+#stage.dark .cell { border: 1px solid #FFFFFF !important; box-shadow: none !important; }
+#stage.dark .cell.zero { border: 1px solid #000000 !important; box-shadow: none !important; }
+.calc { border: 1px solid #FFFFFF !important; box-shadow: none !important; font-weight: normal !important; }
+#stage.dark .calc.school { border: 1px solid #000000 !important; box-shadow: none !important; }
 
 /* 2. Сплошная белая линия по всей ширине снизу таблицы (под ИТОГИ ИГРЫ и очками всех игроков) */
 .lbl-tot:last-of-type, #port-gt-lbl, .calc.gtotal {
@@ -1419,13 +1419,13 @@ exitLeaderView = function() {
   #port-grid { gap: 0 !important; }
   #port-grid > * { margin: 0 !important; box-shadow: none !important; outline: none !important; box-sizing: border-box !important; }
   #port-grid .lbl-cell, #port-grid .cell { border-top: none !important; border-left: none !important; border-bottom: 1px solid #000 !important; }
-  #port-grid .lbl-cell { border-right: 1.5px solid #000 !important; }
+  #port-grid .lbl-cell { border-right: 1px solid #000 !important; }
   #port-grid .cell { border-right: 1px solid rgba(0,0,0,0.65) !important; font-size: clamp(14px, 3.1vh, 26px) !important; }
   #port-grid .lbl-school, #port-grid .calc.school { border-top: none !important; border-left: none !important; border-bottom: 1px solid #FFF !important; }
-  #port-grid .lbl-school { border-right: 1.5px solid #000 !important; }
+  #port-grid .lbl-school { border-right: 1px solid #000 !important; }
   #port-grid .calc.school { border-right: 1px solid #FFF !important; }
   #port-grid .lbl-bonus, #port-grid .calc.bonus, #port-grid .lbl-pen, #port-grid .calc.penalty, #port-grid .lbl-tot, #port-grid .calc.black, #port-grid .calc.gtotal { border-top: none !important; border-left: none !important; border-bottom: 1px solid #FFF !important; border-right: 1px solid #FFF !important; }
-  #port-grid .lbl-bonus, #port-grid .lbl-pen, #port-grid .lbl-tot { border-right: 1.5px solid #FFF !important; }
+  #port-grid .lbl-bonus, #port-grid .lbl-pen, #port-grid .lbl-tot { border-right: 1px solid #FFF !important; }
   #port-grid .calc { font-size: clamp(11px, 2.35vh, 20px) !important; line-height: 1 !important; padding: 0 2px !important; letter-spacing: -0.3px !important; }
   #port-grid .calc.len4 { font-size: clamp(9.5px, 1.95vh, 17px) !important; letter-spacing: -0.6px !important; }
   #port-grid .p-name { font-size: clamp(7.5px, 2.25vw, 11px) !important; padding: 0 1px !important; letter-spacing: -0.3px !important; line-height: 1 !important; }
@@ -2235,7 +2235,7 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 #stage.port:not(.dark) #port-grid input.p-name[readonly] {
   border: 1px solid #FFD54F !important;
   border-color: #FFD54F !important;
-  box-shadow: inset 0 0 0 1px #FFD54F !important;
+  box-shadow: none !important;
 }
 </style>
 
@@ -2247,6 +2247,9 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 #stage.port #port-grid input.p-name {
   border-width: 1px !important;
   box-shadow: none !important;
+}
+#stage.port:not(.dark) #port-grid input.p-name#pname-0 {
+  border-left: 1px solid #FFD54F !important;
 }
 </style>
 </body>
