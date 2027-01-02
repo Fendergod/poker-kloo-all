@@ -2368,19 +2368,16 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 </script>
 
 
-<!-- PHONE-NAME-ROW-POSITION-AND-BORDER -->
-<style id="phone-player-name-row-yellow">
-/* Телефон: сдвиг строки полей имён на 3 px; жёлтая рамка во всех темах. */
-#stage.port #port-grid input.p-name,
-#stage.port.dark #port-grid input.p-name:not(.leader) {
+<!-- PHONE-LIGHT-ONLY-NAME-ROW-AND-REMOVE-TWO-ROW-VERTICAL-LINE -->
+<style id="phone-player-name-row-light-only">
+/* Светлая тема телефона: строка имён на 3 px ниже; убрать короткую вертикальную линию справа от верхнего левого блока. */
+#stage.port:not(.dark) #port-grid input.p-name {
   position: relative !important;
   top: 3px !important;
   transform: translateY(3px) !important;
-  border: 1px solid #FFEA00 !important;
 }
-#stage.port #port-grid input.p-name.leader,
-#stage.port.dark #port-grid input.p-name.leader {
-  border: 2.5px solid #FFD54F !important;
+#stage.port:not(.dark) #port-top-left {
+  border-right: none !important;
 }
 </style>
 </body>
