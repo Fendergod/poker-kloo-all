@@ -2422,10 +2422,21 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 }
 </style>
 
-<style id="offline-mobile-top-two-buttons-down-3px">
-/* Опустить только две кнопки сброса и выхода на 3 px. */
-#port-top-right { grid-row: 1 / 3 !important; padding: 1px 0 !important; align-items: stretch !important; }
-#port-top-right img { position: static !important; top: auto !important; height: 96% !important; }
+<style id="offline-mobile-top-buttons-match-left">
+/* Правая группа повторяет фактическую высоту и верхнее положение левой группы кнопок. */
+#port-top-right {
+  grid-row: 1 / 3 !important;
+  height: 8.6% !important;
+  align-self: start !important;
+  box-sizing: border-box !important;
+  padding: 1px 0 !important;
+  align-items: stretch !important;
+}
+#port-top-right img {
+  position: static !important;
+  top: auto !important;
+  height: 96% !important;
+}
 </style>
 </body>
 </html>
