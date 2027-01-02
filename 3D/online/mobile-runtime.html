@@ -2314,15 +2314,16 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 
 <!-- PHONE-NAME-ROW-POSITION-AND-BORDER -->
 <style id="phone-player-name-row-yellow">
-/* Телефон: опустить только строку имён на 3 px и сделать рамки имён жёлтыми. */
-#port-grid input.p-name,
-#port-grid input.p-name:disabled {
+/* Телефон: сдвиг всей строки полей имён на 3 px; жёлтая рамка во всех темах. */
+#stage.port #port-grid input.p-name,
+#stage.port.dark #port-grid input.p-name:not(.leader) {
   position: relative !important;
   top: 3px !important;
+  transform: translateY(3px) !important;
   border: 1px solid #FFEA00 !important;
 }
-#port-grid input.p-name.leader,
-#port-grid input.p-name.leader:disabled {
+#stage.port #port-grid input.p-name.leader,
+#stage.port.dark #port-grid input.p-name.leader {
   border: 2.5px solid #FFD54F !important;
 }
 </style>
