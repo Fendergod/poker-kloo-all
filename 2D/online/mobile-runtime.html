@@ -2252,5 +2252,22 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   border-left: 1px solid #FFD54F !important;
 }
 </style>
+
+<style id="mobile-table-borders-final">
+/* Единая толщина существующих линий таблицы */
+#stage.port #port-grid * {
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+/* Жёлтая рамка вокруг каждого имени, включая левую грань первого имени */
+#stage.port:not(.dark) #port-grid input.p-name {
+  border: 1px solid #FFD54F !important;
+  box-shadow: none !important;
+}
+#stage.port:not(.dark) #port-grid input.p-name#pname-0 {
+  border-left: 1px solid #FFD54F !important;
+  box-shadow: inset 1px 0 #FFD54F !important;
+}
+</style>
 </body>
 </html>
