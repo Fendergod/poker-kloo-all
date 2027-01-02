@@ -2301,7 +2301,8 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 
 <style id="offline-mobile-top-two-buttons-down-3px">
 /* Опустить только две кнопки сброса и выхода на 3 px. */
-#port-top-right img { position: relative !important; top: 3px !important; }
+#port-top-right { grid-row: 1 / 3 !important; padding: 1px 0 !important; align-items: stretch !important; }
+#port-top-right img { position: static !important; top: auto !important; height: 96% !important; }
 </style>
 </body>
 </html>
