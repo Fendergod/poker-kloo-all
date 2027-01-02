@@ -2376,8 +2376,12 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   top: 3px !important;
   transform: translateY(3px) !important;
 }
-#stage.port:not(.dark) #port-top-left {
+#stage.port:not(.dark) #port-top-left,
+#stage.port:not(.dark) #port-top-right,
+#stage.port:not(.dark) #port-grid #pname-0 {
+  border-left: none !important;
   border-right: none !important;
+  box-shadow: none !important;
 }
 </style>
 </body>
