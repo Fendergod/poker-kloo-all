@@ -2899,5 +2899,17 @@ html:not(.ios-standalone) #splash-hint {
 }
 </style>
 
+
+<style id="iphone-browser-dark-player-name-black">
+@media (orientation: portrait) {
+  html:not(.ios-standalone) #stage.port.dark #port-grid input.p-name,
+  html:not(.ios-standalone) #stage.port.dark #port-grid input.p-name:disabled,
+  html.ios-standalone #stage.port.dark #port-grid input.p-name,
+  html.ios-standalone #stage.port.dark #port-grid input.p-name:disabled {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
+</style>
 </body>
 </html>
