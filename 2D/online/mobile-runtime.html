@@ -2241,3 +2241,10 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
   border-color: #FFD54F !important;
 }
 #stage.port:not(.dark) #port-top-left { border-right: none !important; }
+
+
+/* Yellow frame around player names in online phone table */
+#stage.port:not(.dark) #port-grid .p-name,
+#stage.port:not(.dark) #port-grid .p-name:disabled {
+  border: 1px solid #FFD54F !important;
+}
