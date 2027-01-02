@@ -2428,5 +2428,9 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 /* Сдвигаем только правую пару кнопок на 3 px вниз; сеточные строки и высоту не меняем. */
 #stage.port #port-top-right { transform: translateY(5px) !important; }
 </style>
+<style id="offline-3d-player-name-down-1px">
+/* Только строка имён в портретной мобильной 3D-офлайн версии: сдвиг вниз на 1px. */
+#stage.port #port-grid input.p-name { position: relative !important; top: 1px !important; }
+</style>
 </body>
 </html>
