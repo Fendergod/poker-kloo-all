@@ -2423,10 +2423,8 @@ html, body, #root, #stage { height: 100dvh !important; max-height: 100dvh !impor
 </style>
 
 <style id="offline-mobile-top-two-buttons-down-3px">
-/* Две кнопки над именами игроков: опустить на 3 px, не сдвигая строку имён. */
-#stage.port #port-top-right img {
-  transform: translateY(3px) !important;
-}
+/* Опустить только две кнопки сброса и выхода на 3 px. */
+#port-top-right img { position: relative !important; top: 3px !important; }
 </style>
 </body>
 </html>
